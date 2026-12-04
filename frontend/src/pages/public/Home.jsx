@@ -9,6 +9,14 @@ import Reveal from "../../components/Reveal.jsx";
 import Robot from "../../components/Robot.jsx";
 import TestimonialCard from "../../components/TestimonialCard.jsx";
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api/v1";
+
+const getMediaUrl = (imagePath) => {
+  if (!imagePath) return null;
+  if (imagePath.startsWith("http")) return imagePath;
+  return `${API_BASE}/public/media/${imagePath.replace(/^media\//, "")}`;
+};
+
 // ⚡ Count-up Animation Hook
 function useCountUp(end, duration = 2000, start = 0) {
   const [count, setCount] = useState(start);
@@ -82,6 +90,7 @@ export default function Home() {
   const [success, setSuccess] = useState(null);
   const [formError, setFormError] = useState(null);
   const [careersTab, setCareersTab] = useState("all");
+  const [ctaImgError, setCtaImgError] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -122,6 +131,7 @@ export default function Home() {
           testimonials: testimonials.data.data || [],
           settings: settings.data.data || {},
         });
+        setCtaImgError(false);
       } catch (e) {
         console.error(e);
         if (!cancelled) setState((s) => ({ ...s, loading: false }));
@@ -181,6 +191,14 @@ export default function Home() {
   const headlineWords = (hero.headline || "").trim().split(" ");
   const headlineMain = headlineWords.slice(0, -1).join(" ");
   const headlineAccent = headlineWords.slice(-1)[0] || "";
+
+  const ctaRawPath =
+    state.cta?.image_path ||
+    state.cta?.banner_image ||
+    state.cta?.image ||
+    "";
+  const ctaImageUrl = getMediaUrl(ctaRawPath);
+  const showCtaImage = Boolean(ctaImageUrl && !ctaImgError);
 
   return (
     <>
@@ -1438,75 +1456,129 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════
-          FINAL CTA
+          FINAL CTA — Full-Width Banner with Background Image
       ═══════════════════════════════════════════════════ */}
-      <section className="section" style={{ background: "var(--bg)" }}>
+      <section className="py-4 py-md-5" style={{ background: "var(--bg)" }}>
         <div className="container">
           <Reveal>
-            <div className="final-cta">
-              <div className="final-cta-bg" aria-hidden="true" />
-              <div className="final-cta-content">
-                <div
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: ".5rem",
-                    padding: ".45rem 1rem",
-                    background: "rgba(96,165,250,.14)",
-                    border: "1px solid rgba(96,165,250,.3)",
-                    borderRadius: 999,
-                    marginBottom: "1.75rem",
-                  }}
-                >
-                  <span
+            <div
+              style={{
+                position: "relative",
+                overflow: "hidden",
+                background: showCtaImage
+                  ? "#0F172A"
+                  : "linear-gradient(125deg, #0F172A 0%, #1E3A8A 65%, #2563EB 100%)",
+                borderRadius: 20,
+                padding: "1.65rem 2rem",
+                border: "1px solid rgba(147, 197, 253, 0.24)",
+                boxShadow: "0 16px 40px rgba(15, 23, 42, 0.24)",
+              }}
+            >
+              {showCtaImage && (
+                <>
+                  <img
+                    src={ctaImageUrl}
+                    alt={state.cta?.title || "Project Banner"}
+                    onError={() => setCtaImgError(true)}
                     style={{
-                      width: 7,
-                      height: 7,
-                      background: "#10B981",
-                      borderRadius: "50%",
-                      boxShadow: "0 0 12px #10B981",
+                      position: "absolute",
+                      inset: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: "center",
+                      zIndex: 0,
+                      pointerEvents: "none",
                     }}
                   />
-                  <span
+                  <div
+                    aria-hidden="true"
                     style={{
-                      fontSize: ".72rem",
-                      fontWeight: 700,
-                      letterSpacing: ".12em",
-                      textTransform: "uppercase",
-                      color: "#BFDBFE",
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "linear-gradient(90deg, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.72) 55%, rgba(15,23,42,0.52) 100%)",
+                      zIndex: 1,
+                      pointerEvents: "none",
+                    }}
+                  />
+                </>
+              )}
+
+              <div
+                style={{
+                  position: "relative",
+                  zIndex: 2,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                  gap: "1.25rem",
+                }}
+              >
+                <div style={{ maxWidth: 640 }}>
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: ".4rem",
+                      padding: ".25rem .7rem",
+                      background: "rgba(16, 185, 129, 0.18)",
+                      border: "1px solid rgba(16, 185, 129, 0.38)",
+                      borderRadius: 999,
+                      marginBottom: ".6rem",
                     }}
                   >
-                    Available for new projects
-                  </span>
-                </div>
+                    <span
+                      style={{
+                        width: 6,
+                        height: 6,
+                        background: "#10B981",
+                        borderRadius: "50%",
+                      }}
+                    />
+                    <span
+                      style={{
+                        fontSize: ".68rem",
+                        fontWeight: 700,
+                        letterSpacing: ".08em",
+                        textTransform: "uppercase",
+                        color: "#A7F3D0",
+                      }}
+                    >
+                      Available for new projects
+                    </span>
+                  </div>
 
-                <h2 className="final-cta-title">
-                  {state.cta?.title || "Ready to start your next project?"}
-                </h2>
-
-                <p className="final-cta-sub">
-                  Let's turn your idea into a shipped product. Book a free
-                  consultation today.
-                </p>
-
-                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem" }}>
-                  <button
-                    onClick={() => gotoSection("contact")}
-                    className="hero-cta-primary"
-                    style={{ padding: "1rem 2.25rem", fontSize: "1rem" }}
+                  <h2
+                    style={{
+                      fontSize: "clamp(1.25rem, 2.4vw, 1.65rem)",
+                      fontWeight: 800,
+                      color: "#FFFFFF",
+                      letterSpacing: "-0.02em",
+                      margin: "0 0 .35rem",
+                    }}
                   >
-                    <span>Book a Free Call</span>
-                    <i className="bi bi-arrow-right hero-cta-arrow" />
-                  </button>
+                    {state.cta?.title || "Ready to start your next project?"}
+                  </h2>
+
+                  <p
+                    style={{
+                      color: "#E2E8F0",
+                      fontSize: ".88rem",
+                      margin: "0 0 .65rem",
+                    }}
+                  >
+                    {state.cta?.subtitle ||
+                      "Let's turn your idea into a shipped product. Book a free consultation today."}
+                  </p>
 
                   <div
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      gap: "1.25rem",
+                      gap: "1rem",
                       flexWrap: "wrap",
-                      justifyContent: "center",
-                      marginTop: ".5rem",
                     }}
                   >
                     {[
@@ -1519,20 +1591,36 @@ export default function Home() {
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
-                          gap: ".4rem",
-                          fontSize: ".82rem",
-                          color: "#94A3B8",
+                          gap: ".35rem",
+                          fontSize: ".76rem",
+                          color: "#F8FAFC",
                           fontWeight: 600,
                         }}
                       >
                         <i
                           className={`bi ${item.icon}`}
-                          style={{ color: "#10B981", fontSize: ".85rem" }}
+                          style={{ color: "#34D399", fontSize: ".8rem" }}
                         />
                         {item.text}
                       </span>
                     ))}
                   </div>
+                </div>
+
+                <div className="flex-shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => gotoSection("contact")}
+                    className="hero-cta-primary"
+                    style={{
+                      padding: ".85rem 1.65rem",
+                      fontSize: ".92rem",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    <span>{state.cta?.button_text || "Book a Free Call"}</span>
+                    <i className="bi bi-arrow-right hero-cta-arrow" />
+                  </button>
                 </div>
               </div>
             </div>
