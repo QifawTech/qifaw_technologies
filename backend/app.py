@@ -2,6 +2,7 @@ import os
 from datetime import timedelta
 from flask import Flask, jsonify, send_from_directory
 from flask_cors import CORS
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from config import Config
 from db import init_pool
@@ -15,6 +16,8 @@ from routes.admin import admin_bp
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+    # Trust X-Forwarded-* headers from Nginx / CloudFront so rate limiting and scheme detection see real client info
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
     app.permanent_session_lifetime = timedelta(
         hours=Config.PERMANENT_SESSION_LIFETIME_HOURS
     )
