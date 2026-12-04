@@ -113,6 +113,7 @@ export default function ProductDetails() {
               >
                 {img ? (
                   <img
+                    width="800" height="500" fetchpriority="high" decoding="async"
                     src={img}
                     alt={p.name}
                     style={{

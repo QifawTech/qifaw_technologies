@@ -49,6 +49,7 @@ export default function ProductCard({ product }) {
       >
         {img ? (
           <img
+            width="600" height="360" loading="lazy" decoding="async"
             src={img}
             alt={product.name}
             style={{

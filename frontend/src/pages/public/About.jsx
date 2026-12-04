@@ -95,7 +95,7 @@ export default function About() {
                 <Reveal delay={i * 80}>
                   <div className="card-clean p-4 text-center h-100">
                     <i className={`bi ${v.icon}`} style={{ fontSize: 28, color: "var(--charcoal)" }} />
-                    <h6 className="mt-3 mb-1">{v.title}</h6>
+                    <h4 className="mt-3 mb-1">{v.title}</h4>
                     <p className="text-muted small mb-0">{v.desc}</p>
                   </div>
                 </Reveal>
@@ -126,7 +126,7 @@ export default function About() {
                     >
                       {m.year}
                     </div>
-                    <h6>{m.title}</h6>
+                    <h4>{m.title}</h4>
                     <p className="text-muted small mb-0">{m.desc}</p>
                   </div>
                 </Reveal>

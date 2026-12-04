@@ -107,6 +107,7 @@ export default function TestimonialCard({ testimonial }) {
         {/* Image or Initial */}
         {avatarUrl ? (
           <img
+            width="48" height="48" loading="lazy" decoding="async"
             src={avatarUrl}
             alt={t.client_name}
             style={{

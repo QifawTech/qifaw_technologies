@@ -129,6 +129,7 @@ export default function Navbar() {
             style={{ textDecoration: "none" }}
           >
             <img
+              width="46" height="46" fetchpriority="high" decoding="async"
               src={logoUrl}
               alt={fullName}
               className="nav-brand-logo"

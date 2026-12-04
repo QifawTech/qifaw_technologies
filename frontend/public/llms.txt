@@ -1,0 +1,25 @@
+# Qifaw Technologies
+
+> Qifaw Technologies is a modern IT products and SaaS development company headquartered in Tiruchirappalli (Trichy), Tamil Nadu, India. We design, build, and deploy scalable SaaS platforms, custom software, web applications, mobile apps, and cloud solutions for startups and enterprises worldwide.
+
+## Company Overview
+- **Company Name:** Qifaw Technologies
+- **Location:** Tiruchirappalli, Tamil Nadu, India
+- **Website:** https://www.qifawtechnologies.com
+- **Core Focus:** SaaS Product Engineering, Custom Software Development, Web & Mobile Applications, Cloud Consulting, and DevOps Automation.
+
+## Key Services
+- **Custom Software Development:** End-to-end tailored business software, ERP portals, and workflow automation systems.
+- **SaaS Product Development:** Multi-tenant cloud software architecture, MVP development, role-based access control, and scalable backend APIs.
+- **Web Application Development:** High-performance, responsive web platforms built with React, Python (Flask/FastAPI), and modern databases.
+- **Mobile App Development:** Cross-platform iOS and Android mobile applications for growing businesses.
+- **Cloud Consulting & DevOps:** AWS cloud architecture, CI/CD pipelines, server deployment, and high-availability infrastructure.
+- **UI/UX Design:** Clean, user-centric product interfaces and interactive prototypes.
+
+## Main Pages
+- [Home](https://www.qifawtechnologies.com/): Company overview, flagship products, core services, client testimonials, and contact.
+- [About Us](https://www.qifawtechnologies.com/about): Mission, vision, core values, and engineering approach.
+- [Products](https://www.qifawtechnologies.com/products): Scalable SaaS products and software platforms built by Qifaw Technologies.
+- [Services](https://www.qifawtechnologies.com/services): Full-stack IT consulting, custom development, and cloud solutions.
+- [Careers](https://www.qifawtechnologies.com/careers): Open software engineering roles and internships at Qifaw Technologies.
+- [Contact](https://www.qifawtechnologies.com/contact): Project inquiries, free consultations, and business support.

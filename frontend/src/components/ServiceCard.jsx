@@ -96,6 +96,7 @@ export default function ServiceCard({ service, index = 0 }) {
 
         {imageUrl ? (
           <img
+            width="600" height="360" loading="lazy" decoding="async"
             src={imageUrl}
             alt={service.name}
             className="svc-img"

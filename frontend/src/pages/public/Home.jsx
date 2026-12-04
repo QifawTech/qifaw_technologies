@@ -399,6 +399,125 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════
+          WHY CHOOSE US — SEO & Value Proposition
+      ═══════════════════════════════════════════════════ */}
+      <section className="section" style={{ background: "var(--bg-alt)" }}>
+        <div className="container">
+          <div className="row align-items-center g-5">
+            <div className="col-lg-6">
+              <Reveal>
+                <div className="about-badge">
+                  <span className="about-badge-dot" />
+                  Trusted IT &amp; SaaS Partner in Tiruchirappalli
+                </div>
+              </Reveal>
+
+              <Reveal delay={80}>
+                <h2 className="about-title">
+                  Engineering Scalable SaaS Platforms &amp; Custom Software Solutions
+                </h2>
+              </Reveal>
+
+              <Reveal delay={160}>
+                <p className="about-desc mb-3">
+                  As a growing IT company in Trichy, Qifaw Technologies helps startups,
+                  SMBs, and enterprises transform complex business workflows into fast,
+                  reliable digital products. From multi-tenant SaaS application
+                  development to custom enterprise web portals and cloud deployment, we
+                  build software engineered for long-term performance.
+                </p>
+                <p className="about-desc mb-0">
+                  Our full-stack engineering team in Tamil Nadu combines modern
+                  frontend architectures with secure backend APIs, automated DevOps
+                  pipelines, and cloud consulting services so your product launches
+                  faster and scales effortlessly.
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="col-lg-6">
+              <div className="row g-3">
+                {[
+                  {
+                    icon: "bi-layers",
+                    title: "End-to-End SaaS Engineering",
+                    desc: "Complete product lifecycle support—from UI/UX prototyping and MVP architecture to subscription billing, role-based access, and cloud scaling.",
+                  },
+                  {
+                    icon: "bi-code-slash",
+                    title: "Custom Web & Mobile Apps",
+                    desc: "Tailored web application development and cross-platform mobile solutions built with clean code, responsive interfaces, and high-speed APIs.",
+                  },
+                  {
+                    icon: "bi-cloud-check",
+                    title: "Cloud & DevOps Automation",
+                    desc: "Secure AWS cloud consulting, CI/CD deployment workflows, database optimization, and high-availability server infrastructure.",
+                  },
+                  {
+                    icon: "bi-headset",
+                    title: "Dedicated Support & Growth",
+                    desc: "Transparent agile sprints, continuous security monitoring, and post-launch feature iterations backed by local engineering expertise in Trichy.",
+                  },
+                ].map((item, idx) => (
+                  <div className="col-sm-6" key={idx}>
+                    <Reveal delay={idx * 80}>
+                      <div
+                        style={{
+                          background: "var(--surface)",
+                          border: "1px solid var(--border)",
+                          borderRadius: 18,
+                          padding: "1.5rem",
+                          height: "100%",
+                          boxShadow: "0 8px 24px rgba(15,23,42,.04)",
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: 42,
+                            height: 42,
+                            borderRadius: 12,
+                            background: "rgba(37,99,235,.1)",
+                            color: "#2563EB",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontSize: "1.15rem",
+                            marginBottom: "1rem",
+                          }}
+                        >
+                          <i className={`bi ${item.icon}`} />
+                        </div>
+                        <h3
+                          style={{
+                            fontSize: "1.05rem",
+                            fontWeight: 700,
+                            color: "var(--text)",
+                            marginBottom: ".5rem",
+                          }}
+                        >
+                          {item.title}
+                        </h3>
+                        <p
+                          style={{
+                            fontSize: ".88rem",
+                            color: "var(--muted)",
+                            lineHeight: 1.6,
+                            margin: 0,
+                          }}
+                        >
+                          {item.desc}
+                        </p>
+                      </div>
+                    </Reveal>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════
           PRODUCTS (With Skeleton Loading)
       ═══════════════════════════════════════════════════ */}
       <section id="products" className="section products-section">

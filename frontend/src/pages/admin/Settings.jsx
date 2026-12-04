@@ -264,7 +264,7 @@ export default function AdminSettings() {
 
           {/* Preview Card */}
           <div className="card-clean p-3 p-md-4 mt-4">
-            <h6 className="mb-3">Preview</h6>
+            <h4 className="mb-3">Preview</h4>
             <div
               style={{
                 background: "var(--bg-alt)",
