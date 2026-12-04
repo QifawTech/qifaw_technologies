@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { publicApi } from "../api/client.js";
+import { useTheme } from "../hooks/useTheme.js";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api/v1";
 
 export default function Footer() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { theme } = useTheme();
   const [settings, setSettings] = useState({});
   const [footerContent, setFooterContent] = useState(null);
 
@@ -51,6 +53,7 @@ export default function Footer() {
     : null;
 
   const companyName = settings.company_name || "Qifaw Technologies";
+  const isDark = theme === "dark";
 
   return (
     <footer className="site-footer">
@@ -60,7 +63,20 @@ export default function Footer() {
           <div className="col-12 col-lg-4">
             <Link to="/" className="footer-brand-link">
               {logoUrl ? (
-                <div className="footer-logo-wrapper">
+                <div
+                  className="footer-logo-wrapper"
+                  style={
+                    isDark
+                      ? {
+                          background: "#FFFFFF",
+                          padding: "6px 10px",
+                          borderRadius: 12,
+                          border: "1px solid rgba(255,255,255,0.18)",
+                          boxShadow: "0 4px 14px rgba(0,0,0,0.35)",
+                        }
+                      : undefined
+                  }
+                >
                   <img
                     width="40"
                     height="40"

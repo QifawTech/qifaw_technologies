@@ -4,6 +4,55 @@ import api from "../../api/client.js";
 import Loader from "../../components/Loader.jsx";
 import ErrorAlert from "../../components/ErrorAlert.jsx";
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api/v1";
+
+const getPreviewUrl = (imgPath) => {
+  if (!imgPath) return null;
+  if (imgPath.startsWith("http") || imgPath.startsWith("data:")) return imgPath;
+  return `${API_BASE}/public/media/${imgPath.replace(/^media\//, "")}`;
+};
+
+// Compress image in browser so backend 413 payload limit never triggers
+const compressImageFile = (file, maxWidth = 1200, quality = 0.82) =>
+  new Promise((resolve) => {
+    if (!file || !file.type.startsWith("image/")) {
+      resolve(file);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              resolve(file);
+              return;
+            }
+            const cleanName = file.name.replace(/\.[^.]+$/, ".jpg");
+            resolve(new File([blob], cleanName, { type: "image/jpeg" }));
+          },
+          "image/jpeg",
+          quality
+        );
+      };
+      img.onerror = () => resolve(file);
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => resolve(file);
+    reader.readAsDataURL(file);
+  });
+
 // ─── Section schemas ──────────────────────────────
 const SCHEMAS = {
   home: {
@@ -32,8 +81,10 @@ const SCHEMAS = {
         label: "Bottom CTA",
         fields: [
           { key: "title", label: "Title", type: "text" },
+          { key: "subtitle", label: "Subtitle", type: "text" },
           { key: "button_text", label: "Button Text", type: "text" },
           { key: "button_link", label: "Button Link", type: "text" },
+          { key: "image_path", label: "Banner Image", type: "image" },
         ],
       },
     },
@@ -88,12 +139,13 @@ export default function AdminContent() {
   const [active, setActive] = useState({ page: "home", section: "hero" });
   const [form, setForm] = useState({});
   const [saving, setSaving] = useState(false);
+  const [uploadingField, setUploadingField] = useState(null);
   const [dirty, setDirty] = useState(false);
   const [toast, setToast] = useState(null);
 
   const showToast = (msg, type = "success") => {
     setToast({ msg, type });
-    setTimeout(() => setToast(null), 3000);
+    setTimeout(() => setToast(null), 3500);
   };
 
   const load = async () => {
@@ -127,6 +179,44 @@ export default function AdminContent() {
   const updateField = (key, value) => {
     setForm((f) => ({ ...f, [key]: value }));
     setDirty(true);
+  };
+
+  const handleImageUpload = async (key, file) => {
+    if (!file) return;
+    setUploadingField(key);
+    try {
+      const processedFile = await compressImageFile(file);
+      const fd = new FormData();
+      fd.append("file", processedFile);
+      fd.append("image", processedFile);
+
+      const res = await api.post("/admin/media/upload", fd, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+
+      const uploadedPath =
+        res.data?.data?.path ||
+        res.data?.data?.image_path ||
+        res.data?.path ||
+        res.data?.image_path ||
+        "";
+
+      if (uploadedPath) {
+        updateField(key, uploadedPath);
+        showToast("Image uploaded — click Save Changes to publish");
+      } else {
+        showToast("Upload succeeded but path was empty", "danger");
+      }
+    } catch (e) {
+      const status = e.response?.status;
+      if (status === 413) {
+        showToast("Image still too large for server limit (413)", "danger");
+      } else {
+        showToast(e.response?.data?.message || e.message || "Upload failed", "danger");
+      }
+    } finally {
+      setUploadingField(null);
+    }
   };
 
   const save = async () => {
@@ -236,7 +326,6 @@ export default function AdminContent() {
 
       {/* ═══ MOBILE COMPACT PAGE & SECTION SWITCHER ═══ */}
       <div className="d-lg-none card-clean p-2 mb-3" style={{ borderRadius: 14 }}>
-        {/* Page Tabs */}
         <div className="content-pill-scroll pb-2 mb-2" style={{ borderBottom: "1px solid var(--border)" }}>
           {Object.entries(SCHEMAS).map(([pageKey, page]) => {
             const isPageActive = active.page === pageKey;
@@ -270,7 +359,6 @@ export default function AdminContent() {
           })}
         </div>
 
-        {/* Section Pills */}
         <div className="content-pill-scroll">
           {Object.entries(currentPageObj?.sections || {}).map(([secKey, sec]) => {
             const isSecActive = active.section === secKey;
@@ -397,27 +485,94 @@ export default function AdminContent() {
             </div>
 
             <div className="row g-3">
-              {schema?.fields.map((f) => (
-                <div className="col-12" key={f.key}>
-                  <label className="form-label small fw-semibold">
-                    {f.label}
-                  </label>
-                  {f.type === "textarea" ? (
-                    <textarea
-                      className="form-control"
-                      rows={4}
-                      value={form[f.key] || ""}
-                      onChange={(e) => updateField(f.key, e.target.value)}
-                    />
-                  ) : (
-                    <input
-                      className="form-control"
-                      value={form[f.key] || ""}
-                      onChange={(e) => updateField(f.key, e.target.value)}
-                    />
-                  )}
-                </div>
-              ))}
+              {schema?.fields.map((f) => {
+                const previewSrc =
+                  f.type === "image" ? getPreviewUrl(form[f.key]) : null;
+                return (
+                  <div className="col-12" key={f.key}>
+                    <label className="form-label small fw-semibold">
+                      {f.label}
+                    </label>
+                    {f.type === "textarea" ? (
+                      <textarea
+                        className="form-control"
+                        rows={4}
+                        value={form[f.key] || ""}
+                        onChange={(e) => updateField(f.key, e.target.value)}
+                      />
+                    ) : f.type === "image" ? (
+                      <div
+                        className="p-3"
+                        style={{
+                          background: "var(--bg-alt)",
+                          border: "1px dashed var(--border)",
+                          borderRadius: 14,
+                        }}
+                      >
+                        <div className="d-flex align-items-center gap-3 flex-wrap">
+                          {previewSrc && (
+                            <img
+                              src={previewSrc}
+                              alt="Banner preview"
+                              style={{
+                                width: 96,
+                                height: 64,
+                                objectFit: "cover",
+                                borderRadius: 10,
+                                border: "1px solid var(--border)",
+                                background: "var(--surface)",
+                              }}
+                            />
+                          )}
+                          <div className="flex-grow-1" style={{ minWidth: 200 }}>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="form-control form-control-sm mb-2"
+                              disabled={uploadingField === f.key}
+                              onChange={(e) =>
+                                handleImageUpload(f.key, e.target.files?.[0])
+                              }
+                            />
+                            <div className="d-flex align-items-center gap-2">
+                              <input
+                                type="text"
+                                className="form-control form-control-sm"
+                                placeholder="media/banner.jpg or https://..."
+                                value={form[f.key] || ""}
+                                onChange={(e) =>
+                                  updateField(f.key, e.target.value)
+                                }
+                              />
+                              {form[f.key] && (
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-outline-danger"
+                                  onClick={() => updateField(f.key, "")}
+                                  title="Remove image"
+                                >
+                                  <i className="bi bi-trash" />
+                                </button>
+                              )}
+                            </div>
+                            {uploadingField === f.key && (
+                              <div className="small mt-1" style={{ color: "#2563EB" }}>
+                                Compressing &amp; uploading image...
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <input
+                        className="form-control"
+                        value={form[f.key] || ""}
+                        onChange={(e) => updateField(f.key, e.target.value)}
+                      />
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
             <div
