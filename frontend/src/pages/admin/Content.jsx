@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom"; // ⚡ NEW: Import pannirukken
+import { useLocation } from "react-router-dom";
 import api from "../../api/client.js";
 import Loader from "../../components/Loader.jsx";
 import ErrorAlert from "../../components/ErrorAlert.jsx";
@@ -39,32 +39,32 @@ const SCHEMAS = {
     },
   },
   about: {
-  label: "About Page",
-  icon: "bi-info-circle",
-  sections: {
-    story: {
-      label: "Company Story",
-      fields: [
-        { key: "title", label: "Title", type: "text" },
-        { key: "body", label: "Story Text", type: "textarea" },
-      ],
-    },
-    mission: {
-      label: "Mission",
-      fields: [
-        { key: "title", label: "Title", type: "text" },
-        { key: "body", label: "Mission Statement", type: "textarea" },
-      ],
-    },
-    vision: {
-      label: "Vision",
-      fields: [
-        { key: "title", label: "Title", type: "text" },
-        { key: "body", label: "Vision Statement", type: "textarea" },
-      ],
+    label: "About Page",
+    icon: "bi-info-circle",
+    sections: {
+      story: {
+        label: "Company Story",
+        fields: [
+          { key: "title", label: "Title", type: "text" },
+          { key: "body", label: "Story Text", type: "textarea" },
+        ],
+      },
+      mission: {
+        label: "Mission",
+        fields: [
+          { key: "title", label: "Title", type: "text" },
+          { key: "body", label: "Mission Statement", type: "textarea" },
+        ],
+      },
+      vision: {
+        label: "Vision",
+        fields: [
+          { key: "title", label: "Title", type: "text" },
+          { key: "body", label: "Vision Statement", type: "textarea" },
+        ],
+      },
     },
   },
-},
   footer: {
     label: "Footer",
     icon: "bi-layout-text-window-reverse",
@@ -78,12 +78,12 @@ const SCHEMAS = {
 };
 
 export default function AdminContent() {
-  const location = useLocation(); // ⚡ NEW: Location track pandrom
+  const location = useLocation();
 
   const [state, setState] = useState({
     loading: true,
     error: null,
-    data: {}, // { home: { hero: { content: {...}, id }, ... }, ... }
+    data: {},
   });
   const [active, setActive] = useState({ page: "home", section: "hero" });
   const [form, setForm] = useState({});
@@ -110,7 +110,6 @@ export default function AdminContent() {
     load();
   }, []);
 
-  // Load form when active section changes
   useEffect(() => {
     const secData =
       state.data?.[active.page]?.[active.section]?.content || {};
@@ -118,12 +117,12 @@ export default function AdminContent() {
     setDirty(false);
   }, [active, state.data]);
 
-  // ⚡ NEW: Page change aagumbothu form-ah reset pannum (Unsaved changes poidum)
   useEffect(() => {
-    setActive({ page: "home", section: "hero" }); // Default page-ku reset pannum
+    setActive({ page: "home", section: "hero" });
   }, [location.pathname]);
 
-  const schema = SCHEMAS[active.page]?.sections?.[active.section];
+  const currentPageObj = SCHEMAS[active.page];
+  const schema = currentPageObj?.sections?.[active.section];
 
   const updateField = (key, value) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -157,7 +156,39 @@ export default function AdminContent() {
   if (state.loading) return <Loader />;
 
   return (
-    <div>
+    <div className="admin-content-root">
+      <style>{`
+        .admin-main,
+        .admin-content,
+        main {
+          padding-top: 1rem !important;
+        }
+        .content-pill-scroll {
+          display: flex;
+          gap: 0.45rem;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+        .content-pill-scroll::-webkit-scrollbar {
+          display: none;
+        }
+        @media (max-width: 576px) {
+          .admin-main,
+          .admin-content,
+          main {
+            padding-top: 0.65rem !important;
+          }
+          .content-header-title {
+            font-size: 1.3rem !important;
+          }
+          .content-top-btn {
+            padding: 0.4rem 0.85rem !important;
+            font-size: 0.78rem !important;
+          }
+        }
+      `}</style>
+
       {toast && (
         <div
           className={"alert alert-" + toast.type + " position-fixed"}
@@ -167,23 +198,34 @@ export default function AdminContent() {
         </div>
       )}
 
-      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+      {/* ═══ COMPACT SINGLE-ROW HEADER ═══ */}
+      <div className="d-flex justify-content-between align-items-center gap-2 mb-3">
         <div>
-          <h2 className="mb-1">Website Content</h2>
-          <p style={{ color: "var(--muted)" }} className="mb-0 small">
-            Edit text content shown on the public website
+          <h2
+            className="mb-0 content-header-title"
+            style={{ fontWeight: 900, letterSpacing: "-0.02em", fontSize: "1.55rem" }}
+          >
+            Website Content
+          </h2>
+          <p style={{ color: "var(--muted)" }} className="mb-0 small d-none d-sm-block">
+            Edit text content and CTAs shown on the public website
           </p>
         </div>
-        <div className="d-flex gap-2">
+        <div className="d-flex gap-2 flex-shrink-0">
           {dirty && (
-            <button className="btn btn-dark-ghost" onClick={discard}>
+            <button
+              className="btn btn-dark-ghost content-top-btn"
+              onClick={discard}
+              style={{ whiteSpace: "nowrap" }}
+            >
               Discard
             </button>
           )}
           <button
-            className="btn btn-lime"
+            className="btn btn-lime content-top-btn"
             onClick={save}
             disabled={saving || !dirty}
+            style={{ whiteSpace: "nowrap" }}
           >
             {saving ? "Saving..." : "Save Changes"}
           </button>
@@ -192,18 +234,90 @@ export default function AdminContent() {
 
       <ErrorAlert message={state.error} />
 
-      <div className="row g-4">
-        {/* Sidebar — Page + Section picker */}
-        <div className="col-lg-4">
-          <div className="card-clean p-3">
-            {Object.entries(SCHEMAS).map(([pageKey, page]) => (
-              <div key={pageKey} className="mb-3">
+      {/* ═══ MOBILE COMPACT PAGE & SECTION SWITCHER ═══ */}
+      <div className="d-lg-none card-clean p-2 mb-3" style={{ borderRadius: 14 }}>
+        {/* Page Tabs */}
+        <div className="content-pill-scroll pb-2 mb-2" style={{ borderBottom: "1px solid var(--border)" }}>
+          {Object.entries(SCHEMAS).map(([pageKey, page]) => {
+            const isPageActive = active.page === pageKey;
+            return (
+              <button
+                key={pageKey}
+                type="button"
+                onClick={() => {
+                  const firstSec = Object.keys(page.sections)[0];
+                  setActive({ page: pageKey, section: firstSec });
+                }}
+                style={{
+                  border: "none",
+                  borderRadius: 10,
+                  padding: ".42rem .8rem",
+                  fontSize: ".78rem",
+                  fontWeight: isPageActive ? 700 : 600,
+                  background: isPageActive ? "#2563EB" : "var(--bg-alt)",
+                  color: isPageActive ? "#FFFFFF" : "var(--text)",
+                  whiteSpace: "nowrap",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: ".35rem",
+                  flexShrink: 0,
+                }}
+              >
+                <i className={`bi ${page.icon}`} />
+                {page.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Section Pills */}
+        <div className="content-pill-scroll">
+          {Object.entries(currentPageObj?.sections || {}).map(([secKey, sec]) => {
+            const isSecActive = active.section === secKey;
+            return (
+              <button
+                key={secKey}
+                type="button"
+                onClick={() => setActive({ page: active.page, section: secKey })}
+                style={{
+                  border: isSecActive ? "1px solid rgba(37,99,235,.35)" : "1px solid var(--border)",
+                  borderRadius: 999,
+                  padding: ".32rem .75rem",
+                  fontSize: ".75rem",
+                  fontWeight: isSecActive ? 700 : 500,
+                  background: isSecActive ? "var(--accent-soft)" : "var(--surface)",
+                  color: isSecActive ? "var(--accent-h)" : "var(--muted)",
+                  whiteSpace: "nowrap",
+                  flexShrink: 0,
+                }}
+              >
+                {sec.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="row g-3 g-lg-4 align-items-start">
+        {/* ═══ DESKTOP SIDEBAR — Page + Section picker ═══ */}
+        <div className="col-lg-4 d-none d-lg-block">
+          <div className="card-clean p-3" style={{ borderRadius: 18 }}>
+            {Object.entries(SCHEMAS).map(([pageKey, page], idx, arr) => (
+              <div
+                key={pageKey}
+                className={idx < arr.length - 1 ? "mb-3 pb-2" : ""}
+                style={
+                  idx < arr.length - 1
+                    ? { borderBottom: "1px solid var(--border)" }
+                    : undefined
+                }
+              >
                 <div
-                  className="d-flex align-items-center gap-2 fw-semibold mb-2 small text-uppercase"
+                  className="d-flex align-items-center gap-2 fw-bold mb-2 px-2 text-uppercase"
                   style={{
                     color: "var(--muted)",
                     letterSpacing: ".08em",
-                    fontSize: ".72rem",
+                    fontSize: ".7rem",
                   }}
                 >
                   <i className={`bi ${page.icon}`} />
@@ -216,7 +330,8 @@ export default function AdminContent() {
                     return (
                       <li key={secKey}>
                         <button
-                          className="btn w-100 text-start"
+                          type="button"
+                          className="btn w-100 text-start d-flex align-items-center justify-content-between"
                           style={{
                             background: isActive
                               ? "var(--accent-soft)"
@@ -225,16 +340,22 @@ export default function AdminContent() {
                               ? "var(--accent-h)"
                               : "var(--text)",
                             fontWeight: isActive ? 700 : 500,
-                            padding: ".55rem .75rem",
+                            padding: ".55rem .8rem",
                             borderRadius: 10,
-                            fontSize: ".88rem",
+                            fontSize: ".86rem",
                             border: 0,
                           }}
                           onClick={() =>
                             setActive({ page: pageKey, section: secKey })
                           }
                         >
-                          {sec.label}
+                          <span>{sec.label}</span>
+                          {isActive && (
+                            <i
+                              className="bi bi-chevron-right"
+                              style={{ fontSize: ".75rem" }}
+                            />
+                          )}
                         </button>
                       </li>
                     );
@@ -245,16 +366,35 @@ export default function AdminContent() {
           </div>
         </div>
 
-        {/* Editor */}
-        <div className="col-lg-8">
-          <div className="card-clean p-4">
-            <h5 className="mb-1">{schema?.label || "Section"}</h5>
-            <p
-              style={{ color: "var(--muted)", fontSize: ".8rem" }}
-              className="mb-4"
+        {/* ═══ EDITOR PANEL ═══ */}
+        <div className="col-12 col-lg-8">
+          <div className="card-clean p-3 p-md-4" style={{ borderRadius: 18 }}>
+            <div
+              className="d-flex align-items-center justify-content-between flex-wrap gap-2 pb-3 mb-3"
+              style={{ borderBottom: "1px solid var(--border)" }}
             >
-              {active.page} / {active.section}
-            </p>
+              <div>
+                <h5 className="mb-0" style={{ fontWeight: 800, fontSize: "1.08rem" }}>
+                  {schema?.label || "Section"}
+                </h5>
+                <span style={{ color: "var(--muted)", fontSize: ".75rem" }}>
+                  Editing {currentPageObj?.label}
+                </span>
+              </div>
+              <span
+                style={{
+                  fontSize: ".72rem",
+                  fontWeight: 700,
+                  padding: ".25rem .65rem",
+                  borderRadius: 999,
+                  background: "var(--bg-alt)",
+                  color: "var(--muted)",
+                  border: "1px solid var(--border)",
+                }}
+              >
+                {active.page} / {active.section}
+              </span>
+            </div>
 
             <div className="row g-3">
               {schema?.fields.map((f) => (
@@ -281,18 +421,18 @@ export default function AdminContent() {
             </div>
 
             <div
-              className="mt-4 pt-3 d-flex align-items-center justify-content-between"
+              className="mt-4 pt-3 d-flex align-items-center justify-content-between gap-2"
               style={{ borderTop: "1px solid var(--border)" }}
             >
               <div className="small" style={{ color: "var(--muted)" }}>
                 {dirty ? (
-                  <span style={{ color: "#D97706" }}>
+                  <span style={{ color: "#D97706", fontWeight: 600 }}>
                     <i className="bi bi-circle-fill me-1" style={{ fontSize: 6 }} />
                     Unsaved changes
                   </span>
                 ) : (
                   <span>
-                    <i className="bi bi-check-circle me-1" />
+                    <i className="bi bi-check-circle-fill text-success me-1" />
                     All changes saved
                   </span>
                 )}
@@ -301,6 +441,7 @@ export default function AdminContent() {
                 className="btn btn-lime"
                 onClick={save}
                 disabled={saving || !dirty}
+                style={{ whiteSpace: "nowrap" }}
               >
                 {saving ? "Saving..." : "Save"}
               </button>

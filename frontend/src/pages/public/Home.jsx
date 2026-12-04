@@ -850,298 +850,302 @@ export default function Home() {
 
           <div className="row g-4 mt-5 align-items-stretch">
             {/* ═══ LEFT: Contact Info Panel ═══ */}
-            <div className="col-lg-5">
-              <Reveal>
-                <div
-                  style={{
-                    background: "linear-gradient(145deg, #0F172A 0%, #1E293B 100%)",
-                    borderRadius: 24,
-                    padding: "2.5rem 2rem",
-                    height: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    position: "relative",
-                    overflow: "hidden",
-                    boxShadow: "0 24px 60px rgba(15,23,42,.18)",
-                  }}
-                >
+            <div className="col-lg-5 d-flex">
+              <div className="w-100 d-flex">
+                <Reveal className="w-100 d-flex">
                   <div
                     style={{
-                      position: "absolute",
-                      top: "-80px",
-                      right: "-80px",
-                      width: 220,
-                      height: 220,
-                      background:
-                        "radial-gradient(circle, rgba(96,165,250,.35), transparent 70%)",
-                      filter: "blur(40px)",
-                      borderRadius: "50%",
-                      pointerEvents: "none",
+                      background: "linear-gradient(145deg, #0F172A 0%, #1E293B 100%)",
+                      borderRadius: 24,
+                      padding: "2.5rem 2rem",
+                      width: "100%",
+                      height: "100%",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      position: "relative",
+                      overflow: "hidden",
+                      boxShadow: "0 24px 60px rgba(15,23,42,.18)",
                     }}
-                    aria-hidden="true"
-                  />
-
-                  <div style={{ position: "relative", zIndex: 1 }}>
+                  >
                     <div
                       style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: ".5rem",
-                        padding: ".4rem .85rem",
-                        background: "rgba(96,165,250,.14)",
-                        border: "1px solid rgba(96,165,250,.28)",
-                        borderRadius: 999,
-                        marginBottom: "1.75rem",
+                        position: "absolute",
+                        top: "-80px",
+                        right: "-80px",
+                        width: 220,
+                        height: 220,
+                        background:
+                          "radial-gradient(circle, rgba(96,165,250,.35), transparent 70%)",
+                        filter: "blur(40px)",
+                        borderRadius: "50%",
+                        pointerEvents: "none",
                       }}
-                    >
-                      <span
+                      aria-hidden="true"
+                    />
+
+                    <div style={{ position: "relative", zIndex: 1 }}>
+                      <div
                         style={{
-                          width: 6,
-                          height: 6,
-                          background: "#60A5FA",
-                          borderRadius: "50%",
-                          boxShadow: "0 0 12px #60A5FA",
-                        }}
-                      />
-                      <span
-                        style={{
-                          fontSize: ".72rem",
-                          fontWeight: 700,
-                          letterSpacing: ".12em",
-                          textTransform: "uppercase",
-                          color: "#93C5FD",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: ".5rem",
+                          padding: ".4rem .85rem",
+                          background: "rgba(96,165,250,.14)",
+                          border: "1px solid rgba(96,165,250,.28)",
+                          borderRadius: 999,
+                          marginBottom: "1.75rem",
                         }}
                       >
-                        Contact Info
-                      </span>
+                        <span
+                          style={{
+                            width: 6,
+                            height: 6,
+                            background: "#60A5FA",
+                            borderRadius: "50%",
+                            boxShadow: "0 0 12px #60A5FA",
+                          }}
+                        />
+                        <span
+                          style={{
+                            fontSize: ".72rem",
+                            fontWeight: 700,
+                            letterSpacing: ".12em",
+                            textTransform: "uppercase",
+                            color: "#93C5FD",
+                          }}
+                        >
+                          Contact Info
+                        </span>
+                      </div>
+
+                      <h3
+                        style={{
+                          fontSize: "1.65rem",
+                          fontWeight: 900,
+                          color: "#FFFFFF",
+                          letterSpacing: "-0.025em",
+                          lineHeight: 1.25,
+                          margin: "0 0 .65rem",
+                        }}
+                      >
+                        Let's start a <br />
+                        conversation.
+                      </h3>
+
+                      <p
+                        style={{
+                          color: "#94A3B8",
+                          fontSize: ".92rem",
+                          lineHeight: 1.7,
+                          margin: "0 0 2rem",
+                        }}
+                      >
+                        Reach out via any channel below. We typically respond
+                        within 24 hours.
+                      </p>
+
+                      <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+                        {state.settings.email && (
+                          <a
+                            href={`mailto:${state.settings.email}`}
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "1rem",
+                              padding: "1rem",
+                              background: "rgba(255,255,255,.04)",
+                              border: "1px solid rgba(255,255,255,.08)",
+                              borderRadius: 14,
+                              textDecoration: "none",
+                              transition: "all .3s ease",
+                              color: "inherit",
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.background = "rgba(96,165,250,.12)";
+                              e.currentTarget.style.borderColor = "rgba(96,165,250,.4)";
+                              e.currentTarget.style.transform = "translateX(4px)";
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.background = "rgba(255,255,255,.04)";
+                              e.currentTarget.style.borderColor = "rgba(255,255,255,.08)";
+                              e.currentTarget.style.transform = "translateX(0)";
+                            }}
+                          >
+                            <div
+                              style={{
+                                width: 44,
+                                height: 44,
+                                borderRadius: 12,
+                                background: "linear-gradient(135deg, #2563EB, #3B82F6)",
+                                color: "#FFFFFF",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                fontSize: "1.15rem",
+                                flexShrink: 0,
+                                boxShadow: "0 8px 20px rgba(37,99,235,.4)",
+                              }}
+                            >
+                              <i className="bi bi-envelope-fill" />
+                            </div>
+                            <div style={{ minWidth: 0 }}>
+                              <div
+                                style={{
+                                  fontSize: ".72rem",
+                                  color: "#94A3B8",
+                                  fontWeight: 600,
+                                  textTransform: "uppercase",
+                                  letterSpacing: ".08em",
+                                  marginBottom: 3,
+                                }}
+                              >
+                                Email
+                              </div>
+                              <div
+                                style={{
+                                  color: "#FFFFFF",
+                                  fontWeight: 700,
+                                  fontSize: ".9rem",
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  whiteSpace: "nowrap",
+                                }}
+                              >
+                                {state.settings.email}
+                              </div>
+                            </div>
+                          </a>
+                        )}
+
+                        {state.settings.phone && (
+                          <a
+                            href={`tel:${state.settings.phone}`}
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "1rem",
+                              padding: "1rem",
+                              background: "rgba(255,255,255,.04)",
+                              border: "1px solid rgba(255,255,255,.08)",
+                              borderRadius: 14,
+                              textDecoration: "none",
+                              transition: "all .3s ease",
+                              color: "inherit",
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.background = "rgba(96,165,250,.12)";
+                              e.currentTarget.style.borderColor = "rgba(96,165,250,.4)";
+                              e.currentTarget.style.transform = "translateX(4px)";
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.background = "rgba(255,255,255,.04)";
+                              e.currentTarget.style.borderColor = "rgba(255,255,255,.08)";
+                              e.currentTarget.style.transform = "translateX(0)";
+                            }}
+                          >
+                            <div
+                              style={{
+                                width: 44,
+                                height: 44,
+                                borderRadius: 12,
+                                background: "linear-gradient(135deg, #2563EB, #3B82F6)",
+                                color: "#FFFFFF",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                fontSize: "1.15rem",
+                                flexShrink: 0,
+                                boxShadow: "0 8px 20px rgba(37,99,235,.4)",
+                              }}
+                            >
+                              <i className="bi bi-telephone-fill" />
+                            </div>
+                            <div style={{ minWidth: 0 }}>
+                              <div
+                                style={{
+                                  fontSize: ".72rem",
+                                  color: "#94A3B8",
+                                  fontWeight: 600,
+                                  textTransform: "uppercase",
+                                  letterSpacing: ".08em",
+                                  marginBottom: 3,
+                                }}
+                              >
+                                Phone
+                              </div>
+                              <div
+                                style={{
+                                  color: "#FFFFFF",
+                                  fontWeight: 700,
+                                  fontSize: ".9rem",
+                                }}
+                              >
+                                {state.settings.phone}
+                              </div>
+                            </div>
+                          </a>
+                        )}
+
+                        {state.settings.address && (
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "flex-start",
+                              gap: "1rem",
+                              padding: "1rem",
+                              background: "rgba(255,255,255,.04)",
+                              border: "1px solid rgba(255,255,255,.08)",
+                              borderRadius: 14,
+                            }}
+                          >
+                            <div
+                              style={{
+                                width: 44,
+                                height: 44,
+                                borderRadius: 12,
+                                background: "linear-gradient(135deg, #2563EB, #3B82F6)",
+                                color: "#FFFFFF",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                fontSize: "1.15rem",
+                                flexShrink: 0,
+                                boxShadow: "0 8px 20px rgba(37,99,235,.4)",
+                              }}
+                            >
+                              <i className="bi bi-geo-alt-fill" />
+                            </div>
+                            <div style={{ minWidth: 0 }}>
+                              <div
+                                style={{
+                                  fontSize: ".72rem",
+                                  color: "#94A3B8",
+                                  fontWeight: 600,
+                                  textTransform: "uppercase",
+                                  letterSpacing: ".08em",
+                                  marginBottom: 3,
+                                }}
+                              >
+                                Address
+                              </div>
+                              <div
+                                style={{
+                                  color: "#FFFFFF",
+                                  fontWeight: 600,
+                                  fontSize: ".85rem",
+                                  lineHeight: 1.55,
+                                }}
+                              >
+                                {state.settings.address}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    <h3
-                      style={{
-                        fontSize: "1.65rem",
-                        fontWeight: 900,
-                        color: "#FFFFFF",
-                        letterSpacing: "-0.025em",
-                        lineHeight: 1.25,
-                        margin: "0 0 .65rem",
-                      }}
-                    >
-                      Let's start a <br />
-                      conversation.
-                    </h3>
-
-                    <p
-                      style={{
-                        color: "#94A3B8",
-                        fontSize: ".92rem",
-                        lineHeight: 1.7,
-                        margin: "0 0 2rem",
-                      }}
-                    >
-                      Reach out via any channel below. We typically respond
-                      within 24 hours.
-                    </p>
-
-                    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                      {state.settings.email && (
-                        <a
-                          href={`mailto:${state.settings.email}`}
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "1rem",
-                            padding: "1rem",
-                            background: "rgba(255,255,255,.04)",
-                            border: "1px solid rgba(255,255,255,.08)",
-                            borderRadius: 14,
-                            textDecoration: "none",
-                            transition: "all .3s ease",
-                            color: "inherit",
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.background = "rgba(96,165,250,.12)";
-                            e.currentTarget.style.borderColor = "rgba(96,165,250,.4)";
-                            e.currentTarget.style.transform = "translateX(4px)";
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.background = "rgba(255,255,255,.04)";
-                            e.currentTarget.style.borderColor = "rgba(255,255,255,.08)";
-                            e.currentTarget.style.transform = "translateX(0)";
-                          }}
-                        >
-                          <div
-                            style={{
-                              width: 44,
-                              height: 44,
-                              borderRadius: 12,
-                              background: "linear-gradient(135deg, #2563EB, #3B82F6)",
-                              color: "#FFFFFF",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              fontSize: "1.15rem",
-                              flexShrink: 0,
-                              boxShadow: "0 8px 20px rgba(37,99,235,.4)",
-                            }}
-                          >
-                            <i className="bi bi-envelope-fill" />
-                          </div>
-                          <div style={{ minWidth: 0 }}>
-                            <div
-                              style={{
-                                fontSize: ".72rem",
-                                color: "#94A3B8",
-                                fontWeight: 600,
-                                textTransform: "uppercase",
-                                letterSpacing: ".08em",
-                                marginBottom: 3,
-                              }}
-                            >
-                              Email
-                            </div>
-                            <div
-                              style={{
-                                color: "#FFFFFF",
-                                fontWeight: 700,
-                                fontSize: ".9rem",
-                                overflow: "hidden",
-                                textOverflow: "ellipsis",
-                                whiteSpace: "nowrap",
-                              }}
-                            >
-                              {state.settings.email}
-                            </div>
-                          </div>
-                        </a>
-                      )}
-
-                      {state.settings.phone && (
-                        <a
-                          href={`tel:${state.settings.phone}`}
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "1rem",
-                            padding: "1rem",
-                            background: "rgba(255,255,255,.04)",
-                            border: "1px solid rgba(255,255,255,.08)",
-                            borderRadius: 14,
-                            textDecoration: "none",
-                            transition: "all .3s ease",
-                            color: "inherit",
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.background = "rgba(96,165,250,.12)";
-                            e.currentTarget.style.borderColor = "rgba(96,165,250,.4)";
-                            e.currentTarget.style.transform = "translateX(4px)";
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.background = "rgba(255,255,255,.04)";
-                            e.currentTarget.style.borderColor = "rgba(255,255,255,.08)";
-                            e.currentTarget.style.transform = "translateX(0)";
-                          }}
-                        >
-                          <div
-                            style={{
-                              width: 44,
-                              height: 44,
-                              borderRadius: 12,
-                              background: "linear-gradient(135deg, #2563EB, #3B82F6)",
-                              color: "#FFFFFF",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              fontSize: "1.15rem",
-                              flexShrink: 0,
-                              boxShadow: "0 8px 20px rgba(37,99,235,.4)",
-                            }}
-                          >
-                            <i className="bi bi-telephone-fill" />
-                          </div>
-                          <div style={{ minWidth: 0 }}>
-                            <div
-                              style={{
-                                fontSize: ".72rem",
-                                color: "#94A3B8",
-                                fontWeight: 600,
-                                textTransform: "uppercase",
-                                letterSpacing: ".08em",
-                                marginBottom: 3,
-                              }}
-                            >
-                              Phone
-                            </div>
-                            <div
-                              style={{
-                                color: "#FFFFFF",
-                                fontWeight: 700,
-                                fontSize: ".9rem",
-                              }}
-                            >
-                              {state.settings.phone}
-                            </div>
-                          </div>
-                        </a>
-                      )}
-
-                      {state.settings.address && (
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "flex-start",
-                            gap: "1rem",
-                            padding: "1rem",
-                            background: "rgba(255,255,255,.04)",
-                            border: "1px solid rgba(255,255,255,.08)",
-                            borderRadius: 14,
-                          }}
-                        >
-                          <div
-                            style={{
-                              width: 44,
-                              height: 44,
-                              borderRadius: 12,
-                              background: "linear-gradient(135deg, #2563EB, #3B82F6)",
-                              color: "#FFFFFF",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              fontSize: "1.15rem",
-                              flexShrink: 0,
-                              boxShadow: "0 8px 20px rgba(37,99,235,.4)",
-                            }}
-                          >
-                            <i className="bi bi-geo-alt-fill" />
-                          </div>
-                          <div style={{ minWidth: 0 }}>
-                            <div
-                              style={{
-                                fontSize: ".72rem",
-                                color: "#94A3B8",
-                                fontWeight: 600,
-                                textTransform: "uppercase",
-                                letterSpacing: ".08em",
-                                marginBottom: 3,
-                              }}
-                            >
-                              Address
-                            </div>
-                            <div
-                              style={{
-                                color: "#FFFFFF",
-                                fontWeight: 600,
-                                fontSize: ".85rem",
-                                lineHeight: 1.55,
-                              }}
-                            >
-                              {state.settings.address}
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    <div style={{ marginTop: "2rem" }}>
+                    <div style={{ position: "relative", zIndex: 1, marginTop: "2rem" }}>
                       <div
                         style={{
                           fontSize: ".72rem",
@@ -1208,186 +1212,203 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                </div>
-              </Reveal>
+                </Reveal>
+              </div>
             </div>
 
             {/* ═══ RIGHT: Contact Form ═══ */}
-            <div className="col-lg-7">
-              <Reveal delay={150}>
-                <div
-                  style={{
-                    background: "var(--surface)",
-                    border: "1px solid var(--border)",
-                    borderRadius: 24,
-                    padding: "2.5rem 2rem",
-                    height: "100%",
-                    boxShadow: "0 12px 40px rgba(15,23,42,.06)",
-                  }}
-                >
-                  <h4
+            <div className="col-lg-7 d-flex">
+              <div className="w-100 d-flex">
+                <Reveal delay={150} className="w-100 d-flex">
+                  <div
                     style={{
-                      fontSize: "1.25rem",
-                      fontWeight: 800,
-                      color: "var(--text)",
-                      letterSpacing: "-0.02em",
-                      margin: "0 0 .35rem",
+                      background: "var(--surface)",
+                      border: "1px solid var(--border)",
+                      borderRadius: 24,
+                      padding: "2.5rem 2rem",
+                      width: "100%",
+                      height: "100%",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      boxShadow: "0 12px 40px rgba(15,23,42,.06)",
                     }}
                   >
-                    Send us a message
-                  </h4>
-                  <p
-                    style={{
-                      color: "var(--muted)",
-                      fontSize: ".88rem",
-                      margin: "0 0 1.75rem",
-                    }}
-                  >
-                    Fill out the form and we'll get back to you shortly.
-                  </p>
+                    <div>
+                      <h4
+                        style={{
+                          fontSize: "1.25rem",
+                          fontWeight: 800,
+                          color: "var(--text)",
+                          letterSpacing: "-0.02em",
+                          margin: "0 0 .35rem",
+                        }}
+                      >
+                        Send us a message
+                      </h4>
+                      <p
+                        style={{
+                          color: "var(--muted)",
+                          fontSize: ".88rem",
+                          margin: "0 0 1.75rem",
+                        }}
+                      >
+                        Fill out the form and we'll get back to you shortly.
+                      </p>
 
-                  {success && (
-                    <div
+                      {success && (
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".6rem",
+                            padding: ".85rem 1rem",
+                            background: "rgba(16,185,129,.08)",
+                            border: "1px solid rgba(16,185,129,.25)",
+                            borderRadius: 12,
+                            color: "#059669",
+                            fontSize: ".88rem",
+                            fontWeight: 600,
+                            marginBottom: "1.25rem",
+                          }}
+                        >
+                          <i className="bi bi-check-circle-fill" />
+                          <div>{success}</div>
+                        </div>
+                      )}
+
+                      {formError && (
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".6rem",
+                            padding: ".85rem 1rem",
+                            background: "rgba(220,38,38,.06)",
+                            border: "1px solid rgba(220,38,38,.2)",
+                            borderRadius: 12,
+                            color: "#991B1B",
+                            fontSize: ".88rem",
+                            fontWeight: 600,
+                            marginBottom: "1.25rem",
+                          }}
+                        >
+                          <i className="bi bi-exclamation-triangle-fill" />
+                          <div>{formError}</div>
+                        </div>
+                      )}
+                    </div>
+
+                    <form
+                      onSubmit={submitForm}
+                      noValidate
                       style={{
+                        flex: 1,
                         display: "flex",
-                        alignItems: "center",
-                        gap: ".6rem",
-                        padding: ".85rem 1rem",
-                        background: "rgba(16,185,129,.08)",
-                        border: "1px solid rgba(16,185,129,.25)",
-                        borderRadius: 12,
-                        color: "#059669",
-                        fontSize: ".88rem",
-                        fontWeight: 600,
-                        marginBottom: "1.25rem",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
                       }}
                     >
-                      <i className="bi bi-check-circle-fill" />
-                      <div>{success}</div>
-                    </div>
-                  )}
+                      <div className="row g-3">
+                        <div className="col-md-6">
+                          <label className="contact-label">
+                            Name <span className="req">*</span>
+                          </label>
+                          <input
+                            className={`form-control contact-input ${
+                              errors.name ? "is-invalid" : ""
+                            }`}
+                            value={form.name}
+                            onChange={(e) =>
+                              setForm({ ...form, name: e.target.value })
+                            }
+                            placeholder="John Doe"
+                          />
+                          {errors.name && (
+                            <div className="contact-error">{errors.name}</div>
+                          )}
+                        </div>
 
-                  {formError && (
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: ".6rem",
-                        padding: ".85rem 1rem",
-                        background: "rgba(220,38,38,.06)",
-                        border: "1px solid rgba(220,38,38,.2)",
-                        borderRadius: 12,
-                        color: "#991B1B",
-                        fontSize: ".88rem",
-                        fontWeight: 600,
-                        marginBottom: "1.25rem",
-                      }}
-                    >
-                      <i className="bi bi-exclamation-triangle-fill" />
-                      <div>{formError}</div>
-                    </div>
-                  )}
+                        <div className="col-md-6">
+                          <label className="contact-label">
+                            Email <span className="req">*</span>
+                          </label>
+                          <input
+                            type="email"
+                            className={`form-control contact-input ${
+                              errors.email ? "is-invalid" : ""
+                            }`}
+                            value={form.email}
+                            onChange={(e) =>
+                              setForm({ ...form, email: e.target.value })
+                            }
+                            placeholder="you@company.com"
+                          />
+                          {errors.email && (
+                            <div className="contact-error">{errors.email}</div>
+                          )}
+                        </div>
 
-                  <form onSubmit={submitForm} noValidate>
-                    <div className="row g-3">
-                      <div className="col-md-6">
-                        <label className="contact-label">
-                          Name <span className="req">*</span>
-                        </label>
-                        <input
-                          className={`form-control contact-input ${
-                            errors.name ? "is-invalid" : ""
-                          }`}
-                          value={form.name}
-                          onChange={(e) =>
-                            setForm({ ...form, name: e.target.value })
-                          }
-                          placeholder="John Doe"
-                        />
-                        {errors.name && (
-                          <div className="contact-error">{errors.name}</div>
-                        )}
+                        <div className="col-md-6">
+                          <label className="contact-label">
+                            Phone <span className="opt">(optional)</span>
+                          </label>
+                          <input
+                            className={`form-control contact-input ${
+                              errors.phone ? "is-invalid" : ""
+                            }`}
+                            value={form.phone}
+                            onChange={(e) =>
+                              setForm({ ...form, phone: e.target.value })
+                            }
+                            placeholder="+91 00000 00000"
+                          />
+                          {errors.phone && (
+                            <div className="contact-error">{errors.phone}</div>
+                          )}
+                        </div>
+
+                        <div className="col-md-6">
+                          <label className="contact-label">
+                            Subject <span className="req">*</span>
+                          </label>
+                          <input
+                            className={`form-control contact-input ${
+                              errors.subject ? "is-invalid" : ""
+                            }`}
+                            value={form.subject}
+                            onChange={(e) =>
+                              setForm({ ...form, subject: e.target.value })
+                            }
+                            placeholder="How can we help?"
+                          />
+                          {errors.subject && (
+                            <div className="contact-error">{errors.subject}</div>
+                          )}
+                        </div>
+
+                        <div className="col-12">
+                          <label className="contact-label">
+                            Message <span className="req">*</span>
+                          </label>
+                          <textarea
+                            rows={6}
+                            className={`form-control contact-input ${
+                              errors.message ? "is-invalid" : ""
+                            }`}
+                            value={form.message}
+                            onChange={(e) =>
+                              setForm({ ...form, message: e.target.value })
+                            }
+                            placeholder="Tell us about your project..."
+                          />
+                          {errors.message && (
+                            <div className="contact-error">{errors.message}</div>
+                          )}
+                        </div>
                       </div>
 
-                      <div className="col-md-6">
-                        <label className="contact-label">
-                          Email <span className="req">*</span>
-                        </label>
-                        <input
-                          type="email"
-                          className={`form-control contact-input ${
-                            errors.email ? "is-invalid" : ""
-                          }`}
-                          value={form.email}
-                          onChange={(e) =>
-                            setForm({ ...form, email: e.target.value })
-                          }
-                          placeholder="you@company.com"
-                        />
-                        {errors.email && (
-                          <div className="contact-error">{errors.email}</div>
-                        )}
-                      </div>
-
-                      <div className="col-md-6">
-                        <label className="contact-label">
-                          Phone <span className="opt">(optional)</span>
-                        </label>
-                        <input
-                          className={`form-control contact-input ${
-                            errors.phone ? "is-invalid" : ""
-                          }`}
-                          value={form.phone}
-                          onChange={(e) =>
-                            setForm({ ...form, phone: e.target.value })
-                          }
-                          placeholder="+91 00000 00000"
-                        />
-                        {errors.phone && (
-                          <div className="contact-error">{errors.phone}</div>
-                        )}
-                      </div>
-
-                      <div className="col-md-6">
-                        <label className="contact-label">
-                          Subject <span className="req">*</span>
-                        </label>
-                        <input
-                          className={`form-control contact-input ${
-                            errors.subject ? "is-invalid" : ""
-                          }`}
-                          value={form.subject}
-                          onChange={(e) =>
-                            setForm({ ...form, subject: e.target.value })
-                          }
-                          placeholder="How can we help?"
-                        />
-                        {errors.subject && (
-                          <div className="contact-error">{errors.subject}</div>
-                        )}
-                      </div>
-
-                      <div className="col-12">
-                        <label className="contact-label">
-                          Message <span className="req">*</span>
-                        </label>
-                        <textarea
-                          rows={5}
-                          className={`form-control contact-input ${
-                            errors.message ? "is-invalid" : ""
-                          }`}
-                          value={form.message}
-                          onChange={(e) =>
-                            setForm({ ...form, message: e.target.value })
-                          }
-                          placeholder="Tell us about your project..."
-                        />
-                        {errors.message && (
-                          <div className="contact-error">{errors.message}</div>
-                        )}
-                      </div>
-
-                      <div className="col-12 mt-2">
+                      <div className="mt-4">
                         <button
                           type="submit"
                           disabled={submitting}
@@ -1407,10 +1428,10 @@ export default function Home() {
                           )}
                         </button>
                       </div>
-                    </div>
-                  </form>
-                </div>
-              </Reveal>
+                    </form>
+                  </div>
+                </Reveal>
+              </div>
             </div>
           </div>
         </div>

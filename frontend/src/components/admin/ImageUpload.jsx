@@ -9,18 +9,19 @@ export default function ImageUpload({ value, onChange, label = "Image" }) {
   const [error, setError] = useState(null);
   const [localPreview, setLocalPreview] = useState(null);
 
-  // Clear local preview if value changes from outside or gets removed
   useEffect(() => {
     if (!value) {
       setLocalPreview(null);
     }
   }, [value]);
 
-  const previewUrl = localPreview || (value
-    ? value.startsWith("http")
-      ? value
-      : `${API_BASE}/public/media/${value.replace(/^media\//, "")}`
-    : null);
+  const previewUrl =
+    localPreview ||
+    (value
+      ? value.startsWith("http")
+        ? value
+        : `${API_BASE}/public/media/${value.replace(/^media\//, "")}`
+      : null);
 
   const handleFile = async (file) => {
     if (!file) return;
@@ -36,7 +37,6 @@ export default function ImageUpload({ value, onChange, label = "Image" }) {
       return;
     }
 
-    // Instant local preview
     try {
       const objUrl = URL.createObjectURL(file);
       setLocalPreview(objUrl);
@@ -48,7 +48,6 @@ export default function ImageUpload({ value, onChange, label = "Image" }) {
     try {
       const fd = new FormData();
       fd.append("file", file);
-      // Let Axios automatically compute multipart boundary
       const r = await api.post("/admin/media/upload", fd);
       if (typeof r.data === "string" && r.data.includes("<!DOCTYPE")) {
         setError("Upload request was intercepted. Please refresh the page and try again.");
@@ -84,33 +83,42 @@ export default function ImageUpload({ value, onChange, label = "Image" }) {
   };
 
   return (
-    <div>
-      <label className="form-label small fw-semibold">{label}</label>
+    <div style={{ width: "100%" }}>
+      {label && <label className="form-label small fw-semibold">{label}</label>}
 
       <div
         onDragOver={(e) => e.preventDefault()}
         onDrop={handleDrop}
         style={{
-          border: "2px dashed var(--border)",
-          borderRadius: 12,
-          padding: "1rem",
+          border: "1.5px dashed var(--border)",
+          borderRadius: 14,
+          padding: "1.25rem 1rem",
           background: "var(--bg-alt)",
           transition: "border-color .2s ease, background .2s ease",
+          width: "100%",
         }}
       >
         {previewUrl ? (
-          <div className="d-flex align-items-center gap-3">
-            <div style={{ position: "relative", width: 80, height: 80 }}>
+          <div className="d-flex flex-column flex-sm-row align-items-center justify-content-center justify-content-sm-start gap-3">
+            <div
+              style={{
+                position: "relative",
+                width: 84,
+                height: 84,
+                borderRadius: 12,
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+                overflow: "hidden",
+                flexShrink: 0,
+              }}
+            >
               <img
                 src={previewUrl}
                 alt="Preview"
                 style={{
-                  width: 80,
-                  height: 80,
+                  width: "100%",
+                  height: "100%",
                   objectFit: "cover",
-                  borderRadius: 10,
-                  border: "1px solid var(--border)",
-                  flexShrink: 0,
                   opacity: uploading ? 0.5 : 1,
                 }}
                 onError={(e) => {
@@ -128,38 +136,33 @@ export default function ImageUpload({ value, onChange, label = "Image" }) {
                     alignItems: "center",
                     justifyContent: "center",
                     background: "rgba(0,0,0,0.3)",
-                    borderRadius: 10,
                   }}
                 >
                   <span className="spinner-border spinner-border-sm text-light" />
                 </div>
               )}
             </div>
-            <div className="flex-grow-1" style={{ minWidth: 0 }}>
-              <div
-                className="small fw-semibold"
-                style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+
+            <div className="d-flex align-items-center justify-content-center flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn btn-sm btn-lime"
+                style={{ whiteSpace: "nowrap" }}
+                onClick={() => inputRef.current?.click()}
+                disabled={uploading}
               >
-                {uploading ? "Uploading new image..." : (value || "New image selected")}
-              </div>
-              <div className="d-flex gap-2 mt-2">
-                <button
-                  type="button"
-                  className="btn btn-sm btn-lime"
-                  onClick={() => inputRef.current?.click()}
-                  disabled={uploading}
-                >
-                  <i className="bi bi-arrow-repeat me-1" /> Change
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-dark-ghost"
-                  onClick={handleClear}
-                  disabled={uploading}
-                >
-                  <i className="bi bi-x-lg me-1" /> Remove
-                </button>
-              </div>
+                <i className="bi bi-arrow-repeat me-1" />
+                {uploading ? "Uploading..." : "Change"}
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-dark-ghost"
+                style={{ whiteSpace: "nowrap" }}
+                onClick={handleClear}
+                disabled={uploading}
+              >
+                <i className="bi bi-x-lg me-1" /> Remove
+              </button>
             </div>
           </div>
         ) : (
@@ -174,6 +177,7 @@ export default function ImageUpload({ value, onChange, label = "Image" }) {
             <button
               type="button"
               className="btn btn-lime btn-sm mt-3"
+              style={{ whiteSpace: "nowrap" }}
               onClick={() => inputRef.current?.click()}
               disabled={uploading}
             >

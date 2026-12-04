@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom"; // ⚡ NEW: useLocation import pannirukken
+import { useNavigate, useLocation } from "react-router-dom";
 import api from "../../api/client.js";
 
 export default function ChangePassword() {
   const navigate = useNavigate();
-  const location = useLocation(); // ⚡ NEW: Location track pandrom
+  const location = useLocation();
   const [toast, setToast] = useState(null);
   const [currentEmail, setCurrentEmail] = useState("");
 
@@ -36,7 +36,6 @@ export default function ChangePassword() {
     setTimeout(() => setToast(null), 4000);
   };
 
-  // Load current admin info
   useEffect(() => {
     api
       .get("/admin/me")
@@ -46,7 +45,6 @@ export default function ChangePassword() {
       .catch(() => {});
   }, []);
 
-  // ⚡ NEW: Page change aagumbothu ellathayum reset pannum (Unsaved changes poidum)
   useEffect(() => {
     setEmailForm({ current_password: "", new_email: "" });
     setEmailErrors({});
@@ -158,7 +156,25 @@ export default function ChangePassword() {
     : { text: "Strong", color: "#059669", width: "100%" };
 
   return (
-    <div>
+    <div className="admin-security-root">
+      <style>{`
+        .admin-main,
+        .admin-content,
+        main {
+          padding-top: 1rem !important;
+        }
+        @media (max-width: 576px) {
+          .admin-main,
+          .admin-content,
+          main {
+            padding-top: 0.65rem !important;
+          }
+          .sec-header-title {
+            font-size: 1.3rem !important;
+          }
+        }
+      `}</style>
+
       {toast && (
         <div
           className={"alert alert-" + toast.type + " position-fixed"}
@@ -168,74 +184,88 @@ export default function ChangePassword() {
         </div>
       )}
 
-      <div className="mb-4">
-        <h2 className="mb-1">Security</h2>
-        <p style={{ color: "var(--muted)" }} className="mb-0 small">
-          Manage your email and password
-        </p>
-      </div>
-
-      {/* ═══════════════════════════════════════════════
-          CURRENT ACCOUNT BADGE
-      ═══════════════════════════════════════════════ */}
-      <div className="card-clean p-3 mb-4 d-flex align-items-center gap-3">
-        <div
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: "50%",
-            background: "linear-gradient(135deg, #2563EB, #3B82F6)",
-            color: "#FFFFFF",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontWeight: 800,
-            fontSize: "1rem",
-            flexShrink: 0,
-          }}
-        >
-          {currentEmail.charAt(0).toUpperCase() || "A"}
-        </div>
-        <div style={{ minWidth: 0 }}>
-          <div className="small" style={{ color: "var(--muted)" }}>
-            Current Email
-          </div>
-          <div
-            className="fw-semibold"
-            style={{ overflow: "hidden", textOverflow: "ellipsis" }}
+      {/* ═══ COMPACT HEADER + ACCOUNT BADGE ═══ */}
+      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+          <h2
+            className="mb-0 sec-header-title"
+            style={{ fontWeight: 900, letterSpacing: "-0.02em", fontSize: "1.55rem" }}
           >
-            {currentEmail || "—"}
+            Security
+          </h2>
+          <p style={{ color: "var(--muted)" }} className="mb-0 small d-none d-sm-block">
+            Manage your admin login email and password
+          </p>
+        </div>
+
+        <div
+          className="card-clean px-3 py-2 d-flex align-items-center gap-2"
+          style={{ borderRadius: 999 }}
+        >
+          <div
+            style={{
+              width: 30,
+              height: 30,
+              borderRadius: "50%",
+              background: "linear-gradient(135deg, #2563EB, #3B82F6)",
+              color: "#FFFFFF",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontWeight: 800,
+              fontSize: ".78rem",
+              flexShrink: 0,
+            }}
+          >
+            {currentEmail.charAt(0).toUpperCase() || "A"}
+          </div>
+          <div style={{ minWidth: 0 }}>
+            <div
+              className="fw-semibold"
+              style={{
+                fontSize: ".8rem",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+                maxWidth: 210,
+              }}
+            >
+              {currentEmail || "—"}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="row g-4">
+      <div className="row g-3 g-lg-4 align-items-stretch">
         {/* ═══════════════════════════════════════════════
             LEFT COLUMN — EMAIL + PASSWORD FORMS
         ═══════════════════════════════════════════════ */}
         <div className="col-lg-7">
           {/* ── CHANGE EMAIL ──────────────────────────── */}
-          <div className="card-clean p-4 mb-4">
+          <div className="card-clean p-3 p-md-4 mb-3 mb-md-4" style={{ borderRadius: 18 }}>
             <div className="d-flex align-items-center gap-2 mb-3">
               <div
                 style={{
-                  width: 36,
-                  height: 36,
+                  width: 38,
+                  height: 38,
                   borderRadius: 10,
                   background: "var(--accent-soft)",
                   color: "var(--accent-h)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
+                  flexShrink: 0,
                 }}
               >
                 <i className="bi bi-envelope-fill" />
               </div>
               <div>
-                <h5 className="mb-0">Change Email</h5>
+                <h5 className="mb-0" style={{ fontWeight: 800, fontSize: "1.02rem" }}>
+                  Change Email
+                </h5>
                 <p
-                  className="mb-0 small"
-                  style={{ color: "var(--muted)" }}
+                  className="mb-0"
+                  style={{ color: "var(--muted)", fontSize: ".78rem" }}
                 >
                   Update your login email address
                 </p>
@@ -352,27 +382,30 @@ export default function ChangePassword() {
           </div>
 
           {/* ── CHANGE PASSWORD ───────────────────────── */}
-          <div className="card-clean p-4">
+          <div className="card-clean p-3 p-md-4" style={{ borderRadius: 18 }}>
             <div className="d-flex align-items-center gap-2 mb-3">
               <div
                 style={{
-                  width: 36,
-                  height: 36,
+                  width: 38,
+                  height: 38,
                   borderRadius: 10,
                   background: "var(--accent-soft)",
                   color: "var(--accent-h)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
+                  flexShrink: 0,
                 }}
               >
                 <i className="bi bi-shield-lock-fill" />
               </div>
               <div>
-                <h5 className="mb-0">Change Password</h5>
+                <h5 className="mb-0" style={{ fontWeight: 800, fontSize: "1.02rem" }}>
+                  Change Password
+                </h5>
                 <p
-                  className="mb-0 small"
-                  style={{ color: "var(--muted)" }}
+                  className="mb-0"
+                  style={{ color: "var(--muted)", fontSize: ".78rem" }}
                 >
                   Update your login password
                 </p>
@@ -591,67 +624,98 @@ export default function ChangePassword() {
         {/* ═══════════════════════════════════════════════
             RIGHT COLUMN — SECURITY TIPS
         ═══════════════════════════════════════════════ */}
-        <div className="col-lg-5">
-          <div className="card-clean p-4 h-100">
-            <h5 className="mb-3">
-              <i
-                className="bi bi-shield-check me-2"
-                style={{ color: "var(--accent)" }}
-              />
-              Security Tips
-            </h5>
-            <ul
-              className="list-unstyled mb-0"
-              style={{ fontSize: ".88rem", lineHeight: 1.9 }}
+        <div className="col-lg-5 d-flex">
+          <div
+            className="card-clean p-3 p-md-4 w-100 d-flex flex-column justify-content-between"
+            style={{ borderRadius: 18 }}
+          >
+            <div>
+              <div className="d-flex align-items-center gap-2 mb-3">
+                <div
+                  style={{
+                    width: 38,
+                    height: 38,
+                    borderRadius: 10,
+                    background: "rgba(16,185,129,.12)",
+                    color: "#059669",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <i className="bi bi-shield-check" />
+                </div>
+                <div>
+                  <h5 className="mb-0" style={{ fontWeight: 800, fontSize: "1.02rem" }}>
+                    Security Tips
+                  </h5>
+                  <span style={{ color: "var(--muted)", fontSize: ".76rem" }}>
+                    Best practices to keep your account safe
+                  </span>
+                </div>
+              </div>
+
+              <ul
+                className="list-unstyled mb-0 d-flex flex-column gap-2"
+                style={{ fontSize: ".86rem", lineHeight: 1.55 }}
+              >
+                <li className="d-flex align-items-start gap-2">
+                  <i
+                    className="bi bi-check-circle-fill mt-1"
+                    style={{ color: "#10B981", flexShrink: 0 }}
+                  />
+                  <span>Use at least 12 characters for maximum security</span>
+                </li>
+                <li className="d-flex align-items-start gap-2">
+                  <i
+                    className="bi bi-check-circle-fill mt-1"
+                    style={{ color: "#10B981", flexShrink: 0 }}
+                  />
+                  <span>Mix uppercase, lowercase, numbers and symbols</span>
+                </li>
+                <li className="d-flex align-items-start gap-2">
+                  <i
+                    className="bi bi-check-circle-fill mt-1"
+                    style={{ color: "#10B981", flexShrink: 0 }}
+                  />
+                  <span>Use a unique email you check often</span>
+                </li>
+                <li className="d-flex align-items-start gap-2">
+                  <i
+                    className="bi bi-check-circle-fill mt-1"
+                    style={{ color: "#10B981", flexShrink: 0 }}
+                  />
+                  <span>Change your password every 3–6 months</span>
+                </li>
+                <li className="d-flex align-items-start gap-2">
+                  <i
+                    className="bi bi-x-circle-fill mt-1"
+                    style={{ color: "#DC2626", flexShrink: 0 }}
+                  />
+                  <span>Never share your password with anyone</span>
+                </li>
+                <li className="d-flex align-items-start gap-2">
+                  <i
+                    className="bi bi-x-circle-fill mt-1"
+                    style={{ color: "#DC2626", flexShrink: 0 }}
+                  />
+                  <span>Avoid common words like "password", "admin", "12345678"</span>
+                </li>
+              </ul>
+            </div>
+
+            <div
+              className="mt-4 p-3"
+              style={{
+                background: "var(--bg-alt)",
+                border: "1px solid var(--border)",
+                borderRadius: 12,
+                fontSize: ".8rem",
+                color: "var(--muted)",
+              }}
             >
-              <li>
-                <i
-                  className="bi bi-check-circle-fill me-2"
-                  style={{ color: "#10B981" }}
-                />
-                Use at least 12 characters for maximum security
-              </li>
-              <li>
-                <i
-                  className="bi bi-check-circle-fill me-2"
-                  style={{ color: "#10B981" }}
-                />
-                Mix uppercase, lowercase, numbers and symbols
-              </li>
-              <li>
-                <i
-                  className="bi bi-check-circle-fill me-2"
-                  style={{ color: "#10B981" }}
-                />
-                Use a unique email you check often
-              </li>
-              <li>
-                <i
-                  className="bi bi-check-circle-fill me-2"
-                  style={{ color: "#10B981" }}
-                />
-                Change your password every 3-6 months
-              </li>
-              <li>
-                <i
-                  className="bi bi-x-circle-fill me-2"
-                  style={{ color: "#DC2626" }}
-                />
-                Never share your password with anyone
-              </li>
-              <li>
-                <i
-                  className="bi bi-x-circle-fill me-2"
-                  style={{ color: "#DC2626" }}
-                />
-                Avoid common words like "password", "admin", "12345678"
-              </li>
-            </ul>
-
-            <hr className="my-4" />
-
-            <div className="small" style={{ color: "var(--muted)" }}>
-              <i className="bi bi-info-circle me-1" />
+              <i className="bi bi-info-circle-fill me-1" style={{ color: "var(--accent)" }} />
               All changes require your current password to confirm.
             </div>
           </div>

@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom"; // ⚡ NEW: Import pannirukken
+import { useLocation } from "react-router-dom";
 import api from "../../api/client.js";
 import Loader from "../../components/Loader.jsx";
 import ErrorAlert from "../../components/ErrorAlert.jsx";
-import Reveal from "../../components/Reveal.jsx";
 
 export default function MissionVision() {
-  const location = useLocation(); // ⚡ NEW: Location track pandrom
+  const location = useLocation();
 
   const [state, setState] = useState({ loading: true, error: null });
   const [forms, setForms] = useState({
@@ -25,7 +24,6 @@ export default function MissionVision() {
     setTimeout(() => setToast(null), 3500);
   };
 
-  // Load current content
   useEffect(() => {
     let cancelled = false;
     api
@@ -58,7 +56,6 @@ export default function MissionVision() {
     };
   }, []);
 
-  // ⚡ NEW: Page change aagumbothu form-ah reset pannum (Unsaved changes poidum)
   useEffect(() => {
     setForms(original);
   }, [location.pathname, original]);
@@ -121,14 +118,55 @@ export default function MissionVision() {
       key: "vision",
       label: "Vision",
       icon: "bi-eye-fill",
-      color: "#8B5CF6",
+      color: "#7C3AED",
       gradient: "linear-gradient(135deg, #7C3AED, #8B5CF6)",
       desc: "Describe the future you want to create with your business.",
     },
   ];
 
   return (
-    <div>
+    <div className="admin-mv-root">
+      <style>{`
+        .admin-main,
+        .admin-content,
+        main {
+          padding-top: 1rem !important;
+        }
+        .mv-admin-card {
+          background: var(--surface);
+          border: 1px solid var(--border);
+          border-radius: 20px;
+          padding: 1.65rem;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          position: relative;
+          overflow: hidden;
+        }
+        @media (max-width: 576px) {
+          .admin-main,
+          .admin-content,
+          main {
+            padding-top: 0.65rem !important;
+          }
+          .mv-header-title {
+            font-size: 1.3rem !important;
+          }
+          .mv-header-icon {
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 12px !important;
+            font-size: 1.05rem !important;
+          }
+          .mv-admin-card {
+            padding: 1.2rem;
+            border-radius: 16px;
+          }
+        }
+      `}</style>
+
       {toast && (
         <div
           className={"alert alert-" + toast.type + " position-fixed"}
@@ -145,37 +183,39 @@ export default function MissionVision() {
         </div>
       )}
 
-      {/* ═══ HEADER ═══ */}
-      <div className="mb-4">
+      {/* ═══ COMPACT HEADER ═══ */}
+      <div className="mb-3">
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: ".85rem",
-            marginBottom: ".5rem",
+            gap: ".75rem",
           }}
         >
           <div
+            className="mv-header-icon"
             style={{
-              width: 48,
-              height: 48,
-              borderRadius: 14,
+              width: 44,
+              height: 44,
+              borderRadius: 13,
               background:
-                "linear-gradient(135deg, #2563EB 0%, #8B5CF6 100%)",
+                "linear-gradient(135deg, #2563EB 0%, #7C3AED 100%)",
               color: "#FFFFFF",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: "1.25rem",
-              boxShadow: "0 10px 26px rgba(37,99,235,.35)",
+              fontSize: "1.15rem",
+              boxShadow: "0 8px 20px rgba(37,99,235,.28)",
+              flexShrink: 0,
             }}
           >
             <i className="bi bi-compass" />
           </div>
           <div>
             <h2
+              className="mv-header-title"
               style={{
-                fontSize: "1.6rem",
+                fontSize: "1.55rem",
                 fontWeight: 900,
                 letterSpacing: "-0.025em",
                 margin: 0,
@@ -185,9 +225,10 @@ export default function MissionVision() {
               Mission &amp; Vision
             </h2>
             <p
+              className="d-none d-sm-block"
               style={{
                 color: "var(--muted)",
-                fontSize: ".88rem",
+                fontSize: ".85rem",
                 margin: 0,
               }}
             >
@@ -199,25 +240,15 @@ export default function MissionVision() {
 
       <ErrorAlert message={state.error} />
 
-      {/* ═══ TWO COLUMN LAYOUT ═══ */}
-      <div className="row g-4">
+      {/* ═══ TWO EQUAL-HEIGHT COLUMN LAYOUT ═══ */}
+      <div className="row g-3 g-lg-4 align-items-stretch">
         {cards.map((card) => {
           const dirty = isDirty(card.key);
           const savingNow = saving[card.key];
 
           return (
-            <div className="col-lg-6" key={card.key}>
-              <div
-                style={{
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
-                  borderRadius: 20,
-                  padding: "1.75rem",
-                  height: "100%",
-                  position: "relative",
-                  overflow: "hidden",
-                }}
-              >
+            <div className="col-lg-6 d-flex" key={card.key}>
+              <div className="mv-admin-card">
                 {/* Decorative glow */}
                 <div
                   style={{
@@ -226,77 +257,74 @@ export default function MissionVision() {
                     right: "-60px",
                     width: 180,
                     height: 180,
-                    background: `radial-gradient(circle, ${card.color}25, transparent 70%)`,
+                    background: `radial-gradient(circle, ${card.color}20, transparent 70%)`,
                     borderRadius: "50%",
                     pointerEvents: "none",
                   }}
                   aria-hidden="true"
                 />
 
-                {/* Card header */}
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: ".85rem",
-                    marginBottom: "1.5rem",
-                    position: "relative",
-                    zIndex: 1,
-                  }}
-                >
+                <div style={{ position: "relative", zIndex: 1 }}>
+                  {/* Card header */}
                   <div
                     style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: 12,
-                      background: card.gradient,
-                      color: "#FFFFFF",
                       display: "flex",
                       alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: "1.15rem",
-                      boxShadow: `0 8px 20px ${card.color}40`,
-                      flexShrink: 0,
+                      gap: ".8rem",
+                      marginBottom: "1.25rem",
                     }}
                   >
-                    <i className={`bi ${card.icon}`} />
-                  </div>
-                  <div>
-                    <h3
+                    <div
                       style={{
+                        width: 42,
+                        height: 42,
+                        borderRadius: 12,
+                        background: card.gradient,
+                        color: "#FFFFFF",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
                         fontSize: "1.1rem",
-                        fontWeight: 800,
-                        color: "var(--text)",
-                        letterSpacing: "-0.015em",
-                        margin: 0,
+                        boxShadow: `0 8px 18px ${card.color}35`,
+                        flexShrink: 0,
                       }}
                     >
-                      {card.label}
-                    </h3>
-                    <p
-                      style={{
-                        fontSize: ".78rem",
-                        color: "var(--muted)",
-                        margin: 0,
-                        marginTop: 2,
-                        lineHeight: 1.4,
-                      }}
-                    >
-                      {card.desc}
-                    </p>
+                      <i className={`bi ${card.icon}`} />
+                    </div>
+                    <div>
+                      <h3
+                        style={{
+                          fontSize: "1.05rem",
+                          fontWeight: 800,
+                          color: "var(--text)",
+                          letterSpacing: "-0.015em",
+                          margin: 0,
+                        }}
+                      >
+                        {card.label}
+                      </h3>
+                      <p
+                        style={{
+                          fontSize: ".76rem",
+                          color: "var(--muted)",
+                          margin: 0,
+                          marginTop: 2,
+                          lineHeight: 1.4,
+                        }}
+                      >
+                        {card.desc}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                {/* Form */}
-                <div style={{ position: "relative", zIndex: 1 }}>
                   {/* Title */}
-                  <div style={{ marginBottom: "1.25rem" }}>
+                  <div style={{ marginBottom: "1.1rem" }}>
                     <label
                       style={{
                         fontSize: ".78rem",
                         fontWeight: 700,
                         color: "var(--text)",
-                        marginBottom: ".45rem",
+                        marginBottom: ".4rem",
                         display: "block",
                       }}
                     >
@@ -305,11 +333,11 @@ export default function MissionVision() {
                     <input
                       className="form-control"
                       style={{
-                        padding: ".75rem 1rem",
+                        padding: ".68rem .95rem",
                         borderRadius: 12,
                         border: "1.5px solid var(--border)",
                         background: "var(--bg-alt)",
-                        fontSize: ".9rem",
+                        fontSize: ".88rem",
                         fontWeight: 600,
                         transition: "border-color .2s ease, box-shadow .2s ease",
                       }}
@@ -320,7 +348,7 @@ export default function MissionVision() {
                       placeholder={`Our ${card.label}`}
                       onFocus={(e) => {
                         e.target.style.borderColor = card.color;
-                        e.target.style.boxShadow = `0 0 0 4px ${card.color}20`;
+                        e.target.style.boxShadow = `0 0 0 4px ${card.color}18`;
                       }}
                       onBlur={(e) => {
                         e.target.style.borderColor = "var(--border)";
@@ -330,13 +358,13 @@ export default function MissionVision() {
                   </div>
 
                   {/* Body */}
-                  <div style={{ marginBottom: "1.5rem" }}>
+                  <div style={{ marginBottom: "1.25rem" }}>
                     <label
                       style={{
                         fontSize: ".78rem",
                         fontWeight: 700,
                         color: "var(--text)",
-                        marginBottom: ".45rem",
+                        marginBottom: ".4rem",
                         display: "block",
                       }}
                     >
@@ -346,13 +374,13 @@ export default function MissionVision() {
                       rows={5}
                       className="form-control"
                       style={{
-                        padding: ".75rem 1rem",
+                        padding: ".7rem .95rem",
                         borderRadius: 12,
                         border: "1.5px solid var(--border)",
                         background: "var(--bg-alt)",
-                        fontSize: ".9rem",
+                        fontSize: ".88rem",
                         resize: "vertical",
-                        lineHeight: 1.65,
+                        lineHeight: 1.6,
                         transition: "border-color .2s ease, box-shadow .2s ease",
                       }}
                       value={forms[card.key].body}
@@ -362,7 +390,7 @@ export default function MissionVision() {
                       placeholder={`Write your ${card.label.toLowerCase()} statement here...`}
                       onFocus={(e) => {
                         e.target.style.borderColor = card.color;
-                        e.target.style.boxShadow = `0 0 0 4px ${card.color}20`;
+                        e.target.style.boxShadow = `0 0 0 4px ${card.color}18`;
                       }}
                       onBlur={(e) => {
                         e.target.style.borderColor = "var(--border)";
@@ -380,75 +408,80 @@ export default function MissionVision() {
                       {forms[card.key].body.length} characters
                     </div>
                   </div>
+                </div>
 
-                  {/* Action row */}
+                {/* Single-line Action row */}
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: ".65rem",
+                    paddingTop: ".9rem",
+                    borderTop: "1px solid var(--border)",
+                    position: "relative",
+                    zIndex: 1,
+                  }}
+                >
                   <div
                     style={{
-                      display: "flex",
+                      fontSize: ".76rem",
+                      color: dirty ? "#D97706" : "#059669",
+                      fontWeight: 600,
+                      display: "inline-flex",
                       alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: ".75rem",
-                      paddingTop: "1rem",
-                      borderTop: "1px solid var(--border)",
+                      gap: ".35rem",
+                      whiteSpace: "nowrap",
                     }}
                   >
-                    <div
+                    {dirty ? (
+                      <>
+                        <i
+                          className="bi bi-circle-fill"
+                          style={{ fontSize: 6 }}
+                        />
+                        Unsaved changes
+                      </>
+                    ) : (
+                      <>
+                        <i className="bi bi-check-circle-fill" />
+                        Saved
+                      </>
+                    )}
+                  </div>
+
+                  <div className="d-flex align-items-center gap-2 flex-nowrap">
+                    {dirty && (
+                      <button
+                        className="btn btn-dark-ghost btn-sm"
+                        style={{ whiteSpace: "nowrap" }}
+                        onClick={() => discard(card.key)}
+                      >
+                        Discard
+                      </button>
+                    )}
+                    <button
+                      className="btn btn-lime btn-sm"
+                      onClick={() => save(card.key)}
+                      disabled={savingNow || !dirty}
                       style={{
-                        fontSize: ".78rem",
-                        color: dirty ? "#D97706" : "#059669",
-                        fontWeight: 600,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: ".35rem",
+                        background: dirty ? card.gradient : undefined,
+                        opacity: !dirty ? 0.55 : 1,
+                        whiteSpace: "nowrap",
                       }}
                     >
-                      {dirty ? (
+                      {savingNow ? (
                         <>
-                          <i
-                            className="bi bi-circle-fill"
-                            style={{ fontSize: 6 }}
-                          />
-                          Unsaved changes
+                          <span className="spinner-border spinner-border-sm me-1" />
+                          Saving...
                         </>
                       ) : (
                         <>
-                          <i className="bi bi-check-circle-fill" />
-                          Saved
+                          <i className="bi bi-check-lg me-1" />
+                          Save
                         </>
                       )}
-                    </div>
-
-                    <div style={{ display: "flex", gap: ".5rem" }}>
-                      {dirty && (
-                        <button
-                          className="btn btn-dark-ghost btn-sm"
-                          onClick={() => discard(card.key)}
-                        >
-                          Discard
-                        </button>
-                      )}
-                      <button
-                        className="btn btn-lime btn-sm"
-                        onClick={() => save(card.key)}
-                        disabled={savingNow || !dirty}
-                        style={{
-                          background: dirty ? card.gradient : undefined,
-                          opacity: !dirty ? 0.5 : 1,
-                        }}
-                      >
-                        {savingNow ? (
-                          <>
-                            <span className="spinner-border spinner-border-sm me-1" />
-                            Saving...
-                          </>
-                        ) : (
-                          <>
-                            <i className="bi bi-check-lg me-1" />
-                            Save
-                          </>
-                        )}
-                      </button>
-                    </div>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -459,12 +492,12 @@ export default function MissionVision() {
 
       {/* ═══ INFO BOX ═══ */}
       <div
-        className="mt-4"
+        className="mt-3 mt-md-4"
         style={{
           display: "flex",
           alignItems: "flex-start",
           gap: ".75rem",
-          padding: "1.15rem 1.25rem",
+          padding: "1rem 1.2rem",
           background: "var(--bg-alt)",
           border: "1px solid var(--border)",
           borderRadius: 14,
@@ -472,9 +505,9 @@ export default function MissionVision() {
       >
         <i
           className="bi bi-info-circle-fill"
-          style={{ color: "var(--accent)", fontSize: "1.15rem", marginTop: 2 }}
+          style={{ color: "var(--accent)", fontSize: "1.1rem", marginTop: 2 }}
         />
-        <div style={{ fontSize: ".85rem", color: "var(--muted)", lineHeight: 1.6 }}>
+        <div style={{ fontSize: ".83rem", color: "var(--muted)", lineHeight: 1.55 }}>
           <strong style={{ color: "var(--text)" }}>Mission and Vision</strong>{" "}
           are displayed on the <strong>About section</strong> of the home page.
           Changes save immediately and appear on the public site within seconds.

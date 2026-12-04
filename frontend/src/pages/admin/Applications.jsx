@@ -108,7 +108,25 @@ export default function AdminApplications() {
   };
 
   return (
-    <div>
+    <div className="admin-applications-root">
+      <style>{`
+        .admin-main,
+        .admin-content,
+        main {
+          padding-top: 1rem !important;
+        }
+        @media (max-width: 576px) {
+          .admin-main,
+          .admin-content,
+          main {
+            padding-top: 0.65rem !important;
+          }
+          .apps-header-title {
+            font-size: 1.3rem !important;
+          }
+        }
+      `}</style>
+
       {toast && (
         <div
           className={"alert alert-" + toast.type + " position-fixed"}
@@ -118,50 +136,92 @@ export default function AdminApplications() {
         </div>
       )}
 
-      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+      {/* ═══ COMPACT SINGLE-ROW HEADER ═══ */}
+      <div className="d-flex justify-content-between align-items-center gap-2 mb-3">
         <div>
-          <h2 className="mb-1">Applications</h2>
-          <p style={{ color: "var(--muted)" }} className="mb-0 small">
-            {state.total} total
+          <div className="d-flex align-items-center gap-2">
+            <h2
+              className="mb-0 apps-header-title"
+              style={{ fontWeight: 900, letterSpacing: "-0.02em", fontSize: "1.55rem" }}
+            >
+              Applications
+            </h2>
+            <span
+              style={{
+                fontSize: ".72rem",
+                fontWeight: 700,
+                padding: ".2rem .6rem",
+                borderRadius: 999,
+                background: "rgba(37,99,235,.1)",
+                color: "#2563EB",
+              }}
+            >
+              {state.total}
+            </span>
+          </div>
+          <p style={{ color: "var(--muted)" }} className="mb-0 small d-none d-sm-block">
+            Review candidates, update hiring stages, and download resumes
           </p>
         </div>
       </div>
 
-      <div className="row g-2 mb-3">
-        <div className="col-md-6">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              load({ page: 1 });
-            }}
-            className="d-flex gap-2"
-          >
-            <input
-              className="form-control"
-              placeholder="Search by name or email..."
-              value={state.search}
-              onChange={(e) =>
-                setState((s) => ({ ...s, search: e.target.value }))
-              }
-            />
-            <button className="btn btn-dark-ghost" type="submit">
-              <i className="bi bi-search" />
-            </button>
-          </form>
-        </div>
-        <div className="col-md-3">
-          <select
-            className="form-select"
-            value={state.status}
-            onChange={(e) => load({ page: 1, status: e.target.value })}
-          >
-            <option value="">All statuses</option>
-            <option value="New">New</option>
-            <option value="Reviewing">Reviewing</option>
-            <option value="Shortlisted">Shortlisted</option>
-            <option value="Rejected">Rejected</option>
-            <option value="Hired">Hired</option>
-          </select>
+      {/* ═══ SEARCH & FILTER BAR ═══ */}
+      <div className="card-clean p-2 p-md-3 mb-3" style={{ borderRadius: 14 }}>
+        <div className="row g-2 align-items-center">
+          <div className="col-12 col-md-7 col-lg-8">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                load({ page: 1 });
+              }}
+              className="d-flex gap-2"
+            >
+              <div className="position-relative flex-grow-1">
+                <i
+                  className="bi bi-search"
+                  style={{
+                    position: "absolute",
+                    left: 12,
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    color: "var(--muted)",
+                    fontSize: ".85rem",
+                  }}
+                />
+                <input
+                  className="form-control form-control-sm"
+                  style={{ paddingLeft: "2.15rem", height: 38 }}
+                  placeholder="Search by name or email..."
+                  value={state.search}
+                  onChange={(e) =>
+                    setState((s) => ({ ...s, search: e.target.value }))
+                  }
+                />
+              </div>
+              <button
+                className="btn btn-dark-ghost btn-sm px-3"
+                type="submit"
+                style={{ height: 38, whiteSpace: "nowrap" }}
+              >
+                Search
+              </button>
+            </form>
+          </div>
+          <div className="col-12 col-md-5 col-lg-4">
+            <select
+              className="form-select form-select-sm"
+              style={{ height: 38 }}
+              value={state.status}
+              onChange={(e) => load({ page: 1, status: e.target.value })}
+            >
+              <option value="">All statuses</option>
+              <option value="New">New</option>
+              <option value="Reviewing">Reviewing</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Hired">Hired</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -177,7 +237,11 @@ export default function AdminApplications() {
         />
       ) : (
         <>
-          <div className="card-clean" style={{ overflow: "hidden" }}>
+          {/* ═══ DESKTOP TABLE VIEW ═══ */}
+          <div
+            className="card-clean d-none d-md-block"
+            style={{ overflow: "hidden", borderRadius: 18 }}
+          >
             <div className="table-responsive">
               <table className="admin-table">
                 <thead>
@@ -185,21 +249,68 @@ export default function AdminApplications() {
                     <th>Candidate</th>
                     <th>Job</th>
                     <th>Phone</th>
-                    <th>Status</th>
-                    <th>Applied</th>
-                    <th style={{ width: 260 }}>Actions</th>
+                    <th style={{ width: 130 }}>Status</th>
+                    <th style={{ width: 120 }}>Applied</th>
+                    <th style={{ width: 250, textAlign: "right" }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {state.items.map((a) => (
                     <tr key={a.id}>
                       <td>
-                        <div className="fw-semibold">{a.name}</div>
-                        <div style={{ color: "var(--muted)", fontSize: ".75rem" }}>
-                          {a.email}
+                        <div className="d-flex align-items-center gap-2">
+                          <div
+                            style={{
+                              width: 36,
+                              height: 36,
+                              borderRadius: "50%",
+                              background: "rgba(37,99,235,.1)",
+                              color: "#2563EB",
+                              fontWeight: 800,
+                              fontSize: ".84rem",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              flexShrink: 0,
+                            }}
+                          >
+                            {(a.name || "C").charAt(0).toUpperCase()}
+                          </div>
+                          <div>
+                            <div className="fw-bold" style={{ fontSize: ".9rem" }}>
+                              {a.name}
+                            </div>
+                            <div
+                              style={{
+                                color: "var(--muted)",
+                                fontSize: ".75rem",
+                              }}
+                            >
+                              {a.email}
+                            </div>
+                          </div>
                         </div>
                       </td>
-                      <td style={{ fontSize: ".85rem" }}>{a.job_title || "—"}</td>
+                      <td>
+                        {a.job_title ? (
+                          <span
+                            style={{
+                              fontSize: ".8rem",
+                              fontWeight: 600,
+                              color: "var(--text)",
+                              background: "var(--bg-alt)",
+                              padding: ".28rem .65rem",
+                              borderRadius: 8,
+                              border: "1px solid var(--border)",
+                              display: "inline-block",
+                            }}
+                          >
+                            {a.job_title}
+                          </span>
+                        ) : (
+                          "—"
+                        )}
+                      </td>
                       <td style={{ fontSize: ".85rem" }}>{a.phone || "—"}</td>
                       <td>
                         <span className={"badge-status " + badgeClass(a.status)}>
@@ -210,19 +321,19 @@ export default function AdminApplications() {
                         {new Date(a.created_at).toLocaleDateString()}
                       </td>
                       <td>
-                        <div className="d-flex gap-1 flex-wrap">
+                        <div className="d-flex gap-1 justify-content-end align-items-center">
                           <button
                             className="btn btn-sm btn-dark-ghost"
-                            style={{ padding: ".25rem .55rem", fontSize: ".75rem" }}
+                            style={{ padding: ".32rem .65rem", fontSize: ".76rem" }}
                             onClick={() => openDetail(a.id)}
                           >
-                            <i className="bi bi-eye" /> View
+                            <i className="bi bi-eye me-1" /> View
                           </button>
                           <button
                             className="btn btn-sm"
                             style={{
-                              padding: ".25rem .55rem",
-                              fontSize: ".75rem",
+                              padding: ".32rem .6rem",
+                              fontSize: ".76rem",
                               background: "#DBEAFE",
                               color: "#1E40AF",
                               border: 0,
@@ -236,8 +347,9 @@ export default function AdminApplications() {
                             className="form-select form-select-sm"
                             style={{
                               width: "auto",
-                              fontSize: ".75rem",
-                              padding: ".2rem .4rem",
+                              fontSize: ".76rem",
+                              padding: ".28rem .5rem",
+                              borderRadius: 8,
                             }}
                             value={a.status}
                             onChange={(e) => changeStatus(a.id, e.target.value)}
@@ -255,6 +367,145 @@ export default function AdminApplications() {
                 </tbody>
               </table>
             </div>
+          </div>
+
+          {/* ═══ MOBILE COMPACT CARD VIEW ═══ */}
+          <div className="d-md-none d-flex flex-column gap-2">
+            {state.items.map((a) => (
+              <div
+                key={a.id}
+                className="card-clean p-3"
+                style={{ borderRadius: 14 }}
+              >
+                <div className="d-flex align-items-start justify-content-between gap-2">
+                  <div className="d-flex align-items-center gap-2" style={{ minWidth: 0, flex: 1 }}>
+                    <div
+                      style={{
+                        width: 38,
+                        height: 38,
+                        borderRadius: "50%",
+                        background: "rgba(37,99,235,.1)",
+                        color: "#2563EB",
+                        fontWeight: 800,
+                        fontSize: ".88rem",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                      }}
+                    >
+                      {(a.name || "C").charAt(0).toUpperCase()}
+                    </div>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div
+                        className="fw-bold"
+                        style={{
+                          fontSize: ".9rem",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {a.name}
+                      </div>
+                      <div
+                        style={{
+                          color: "var(--muted)",
+                          fontSize: ".72rem",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {a.email}
+                      </div>
+                    </div>
+                  </div>
+
+                  <span
+                    className={"badge-status " + badgeClass(a.status)}
+                    style={{ flexShrink: 0, fontSize: ".68rem" }}
+                  >
+                    {a.status}
+                  </span>
+                </div>
+
+                {/* Role & Meta */}
+                <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-2">
+                  {a.job_title && (
+                    <span
+                      style={{
+                        fontSize: ".7rem",
+                        fontWeight: 600,
+                        color: "var(--text)",
+                        background: "var(--bg-alt)",
+                        padding: ".2rem .55rem",
+                        borderRadius: 6,
+                        border: "1px solid var(--border)",
+                      }}
+                    >
+                      {a.job_title}
+                    </span>
+                  )}
+                  <span style={{ fontSize: ".7rem", color: "var(--muted)" }}>
+                    {a.phone ? `${a.phone} • ` : ""}
+                    {new Date(a.created_at).toLocaleDateString()}
+                  </span>
+                </div>
+
+                {/* Action Footer */}
+                <div
+                  className="d-flex align-items-center gap-2 mt-2 pt-2"
+                  style={{ borderTop: "1px solid var(--border)" }}
+                >
+                  <button
+                    className="btn btn-sm btn-dark-ghost flex-grow-1"
+                    style={{
+                      fontSize: ".76rem",
+                      fontWeight: 600,
+                      padding: ".3rem .6rem",
+                    }}
+                    onClick={() => openDetail(a.id)}
+                  >
+                    <i className="bi bi-eye me-1" /> View
+                  </button>
+
+                  <button
+                    className="btn btn-sm"
+                    style={{
+                      padding: ".3rem .7rem",
+                      fontSize: ".76rem",
+                      background: "#DBEAFE",
+                      color: "#1E40AF",
+                      border: 0,
+                      fontWeight: 600,
+                    }}
+                    onClick={() => downloadResume(a.id)}
+                    title="Open / Download resume"
+                  >
+                    <i className="bi bi-download me-1" /> CV
+                  </button>
+
+                  <select
+                    className="form-select form-select-sm"
+                    style={{
+                      width: "auto",
+                      fontSize: ".74rem",
+                      padding: ".28rem .5rem",
+                      borderRadius: 8,
+                    }}
+                    value={a.status}
+                    onChange={(e) => changeStatus(a.id, e.target.value)}
+                  >
+                    <option value="New">New</option>
+                    <option value="Reviewing">Reviewing</option>
+                    <option value="Shortlisted">Shortlisted</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Hired">Hired</option>
+                  </select>
+                </div>
+              </div>
+            ))}
           </div>
 
           {state.totalPages > 1 && (
