@@ -137,6 +137,7 @@ jobs:
             fi
 
             pip install -r backend/requirements.txt
+            python backend/migrate.py
 
             SERVICE_NAME="${{ secrets.EC2_SERVICE_NAME || 'qifaw-backend' }}"
             sudo systemctl restart "$SERVICE_NAME"
