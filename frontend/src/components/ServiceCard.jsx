@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 // Icon mapping
@@ -24,6 +25,13 @@ export default function ServiceCard({ service, index = 0 }) {
   const icon = getIcon(service);
   const number = String(index + 1).padStart(2, "0");
   const imageUrl = getImageUrl(service.image_path);
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [imageUrl]);
+
+  const showImage = Boolean(imageUrl && !imgError);
 
   return (
     <Link
@@ -32,147 +40,169 @@ export default function ServiceCard({ service, index = 0 }) {
         position: "relative",
         display: "flex",
         flexDirection: "column",
-        height: "100%", // Ellame equal height-ah irukkum
+        height: "100%",
         background: "var(--surface)",
         border: "1px solid var(--border)",
-        borderRadius: 24,
-        overflow: "hidden", // Image edges-ku mela poagadhu
+        borderRadius: 16,
+        overflow: "hidden",
         textDecoration: "none",
         color: "inherit",
-        transition: "transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s ease, border-color .3s ease",
+        transition:
+          "transform .25s ease, box-shadow .25s ease, border-color .2s ease",
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.transform = "translateY(-8px)";
-        e.currentTarget.style.borderColor = "rgba(37,99,235,.3)";
-        e.currentTarget.style.boxShadow = "0 24px 48px rgba(37,99,235,.08)";
-        
+        e.currentTarget.style.transform = "translateY(-4px)";
+        e.currentTarget.style.borderColor = "rgba(37,99,235,.4)";
+        e.currentTarget.style.boxShadow = "0 14px 28px rgba(37,99,235,.12)";
+
         const imgEl = e.currentTarget.querySelector(".svc-img");
-        if (imgEl) imgEl.style.transform = "scale(1.08)";
+        if (imgEl) imgEl.style.transform = "scale(1.05)";
 
         const iconEl = e.currentTarget.querySelector(".svc-icon-fallback");
         if (iconEl) {
-          iconEl.style.transform = "scale(1.1) rotate(-5deg)";
           iconEl.style.background = "linear-gradient(135deg, #2563EB, #3B82F6)";
           iconEl.style.color = "#FFFFFF";
+        }
+
+        const arrowEl = e.currentTarget.querySelector(".svc-arrow-circle");
+        if (arrowEl) {
+          arrowEl.style.background = "#2563EB";
+          arrowEl.style.color = "#FFFFFF";
         }
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.transform = "translateY(0)";
         e.currentTarget.style.borderColor = "var(--border)";
         e.currentTarget.style.boxShadow = "none";
-        
+
         const imgEl = e.currentTarget.querySelector(".svc-img");
         if (imgEl) imgEl.style.transform = "scale(1)";
 
         const iconEl = e.currentTarget.querySelector(".svc-icon-fallback");
         if (iconEl) {
-          iconEl.style.transform = "scale(1) rotate(0)";
-          iconEl.style.background = "linear-gradient(135deg, rgba(37,99,235,.1), rgba(59,130,246,.05))";
-          iconEl.style.color = "var(--accent-h)";
+          iconEl.style.background = "rgba(37,99,235,.12)";
+          iconEl.style.color = "#3B82F6";
+        }
+
+        const arrowEl = e.currentTarget.querySelector(".svc-arrow-circle");
+        if (arrowEl) {
+          arrowEl.style.background = "var(--bg-alt)";
+          arrowEl.style.color = "var(--text)";
         }
       }}
     >
-      {/* Top Section: Image or Icon */}
-      <div style={{ position: "relative", width: "100%", height: "220px", background: "var(--bg-alt)", overflow: "hidden" }}>
-        
-        {/* Big Number Background */}
+      {/* Full-Bleed Compact Media Box */}
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          height: "148px",
+          background: "var(--bg-alt)",
+          borderBottom: "1px solid var(--border)",
+          overflow: "hidden",
+        }}
+      >
+        {/* Index Pill */}
         <span
           style={{
             position: "absolute",
-            top: "-10px",
-            right: "15px",
-            fontSize: "6rem",
-            fontWeight: 900,
-            lineHeight: 1,
-            color: "rgba(150, 150, 150, 0.1)", // Light transparent color
-            letterSpacing: "-0.05em",
-            pointerEvents: "none",
-            zIndex: 1,
-            fontFamily: "system-ui, -apple-system, sans-serif"
+            top: "8px",
+            left: "8px",
+            padding: "2px 8px",
+            borderRadius: 999,
+            fontSize: "0.68rem",
+            fontWeight: 800,
+            letterSpacing: "0.04em",
+            background: "rgba(15, 23, 42, 0.72)",
+            color: "#F8FAFC",
+            border: "1px solid rgba(255, 255, 255, 0.16)",
+            backdropFilter: "blur(6px)",
+            zIndex: 2,
           }}
         >
           {number}
         </span>
 
-        {imageUrl ? (
+        {showImage ? (
           <img
-            width="600" height="360" loading="lazy" decoding="async"
+            loading="lazy"
+            decoding="async"
             src={imageUrl}
             alt={service.name}
             className="svc-img"
+            onError={() => setImgError(true)}
             style={{
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              transition: "transform .6s cubic-bezier(.34,1.56,.64,1)",
+              objectPosition: "center 20%",
+              display: "block",
+              transition: "transform .35s ease",
             }}
           />
         ) : (
-          /* Fallback Icon Design */
-          <div style={{ 
-            width: "100%", 
-            height: "100%", 
-            display: "flex", 
-            alignItems: "center", 
-            justifyContent: "center",
-            position: "relative",
-            zIndex: 2
-          }}>
+          <div
+            style={{
+              width: "100%",
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background:
+                "radial-gradient(circle at 50% 45%, rgba(37,99,235,.14), transparent 72%)",
+            }}
+          >
             <div
               className="svc-icon-fallback"
               style={{
-                width: 80,
-                height: 80,
-                borderRadius: 24,
-                background: "linear-gradient(135deg, rgba(37,99,235,.1), rgba(59,130,246,.05))",
-                color: "var(--accent-h)",
+                width: 48,
+                height: 48,
+                borderRadius: 14,
+                background: "rgba(37,99,235,.12)",
+                border: "1px solid rgba(37,99,235,.22)",
+                color: "#3B82F6",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "2.5rem",
-                transition: "all .4s cubic-bezier(.34,1.56,.64,1)",
-                boxShadow: "0 10px 30px rgba(0,0,0,0.02)"
+                fontSize: "1.35rem",
+                transition: "all .25s ease",
               }}
             >
               <i className={`bi ${icon}`} />
             </div>
           </div>
         )}
-        
-        {/* Gradient Overlay for Image Text Readability */}
-        {imageUrl && (
-           <div style={{
-             position: "absolute",
-             bottom: 0,
-             left: 0,
-             width: "100%",
-             height: "50%",
-             background: "linear-gradient(to top, rgba(0,0,0,0.6), transparent)",
-             zIndex: 2
-           }} />
-        )}
       </div>
 
-      {/* Content Section */}
-      <div style={{ position: "relative", zIndex: 3, flexGrow: 1, display: "flex", flexDirection: "column", padding: "1.75rem 1.75rem 1.5rem", background: "var(--surface)" }}>
+      {/* Compact Professional Card Body */}
+      <div
+        style={{
+          flexGrow: 1,
+          display: "flex",
+          flexDirection: "column",
+          padding: "1rem 1.15rem",
+          background: "var(--surface)",
+        }}
+      >
         <h3
           style={{
-            fontSize: "1.25rem",
+            fontSize: "1rem",
             fontWeight: 800,
             color: "var(--text)",
-            letterSpacing: "-0.02em",
+            letterSpacing: "-0.015em",
             lineHeight: 1.3,
-            margin: "0 0 .65rem",
+            margin: "0 0 .3rem",
           }}
         >
           {service.name}
         </h3>
+
         <p
           style={{
-            fontSize: ".95rem",
-            lineHeight: 1.6,
+            fontSize: ".82rem",
+            lineHeight: 1.45,
             color: "var(--muted)",
-            margin: "0 0 1.5rem",
+            margin: "0 0 .85rem",
             display: "-webkit-box",
             WebkitLineClamp: 2,
             WebkitBoxOrient: "vertical",
@@ -183,38 +213,40 @@ export default function ServiceCard({ service, index = 0 }) {
           {service.short_description || "Learn how we can help your business."}
         </p>
 
-        {/* Footer with CTA */}
+        {/* Footer Action */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            paddingTop: "1.25rem",
+            paddingTop: ".7rem",
             borderTop: "1px solid var(--border)",
             marginTop: "auto",
           }}
         >
           <span
             style={{
-              fontSize: ".95rem",
+              fontSize: ".8rem",
               fontWeight: 700,
-              color: "var(--accent-h)",
+              color: "#3B82F6",
             }}
           >
             {service.cta_text || "Learn more"}
           </span>
           <span
+            className="svc-arrow-circle"
             style={{
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              width: 36,
-              height: 36,
+              width: 28,
+              height: 28,
               borderRadius: "50%",
               background: "var(--bg-alt)",
+              border: "1px solid var(--border)",
               color: "var(--text)",
-              fontSize: "1rem",
-              transition: "all .3s ease",
+              fontSize: ".8rem",
+              transition: "all .2s ease",
             }}
           >
             <i className="bi bi-arrow-right" />
